@@ -96,7 +96,7 @@ export interface ProjectItem {
 }
 
 export const PROFILE_DATA: ProfileData = {
-  name: 'Andika Tri Kurniawan',
+  name: 'Andika Tri Kurniawan, S.Kom.',
   initials: 'ATK',
   photoUrl: '/assets/aistudio/PasPhotoDika_bd98baae.jpeg',
   headline: 'Software Development & Mobile Application Developer',
@@ -111,7 +111,7 @@ export const PROFILE_DATA: ProfileData = {
   ],
   careerInterests: [
     'Flutter & Mobile Application Development',
-    'Front-End Web Engineering (React JS & TypeScript)',
+    'Front-End Web Developer (React JS & TypeScript)',
     'Desktop Application Development (Java & MySQL)',
     'Software Development',
   ],
@@ -565,7 +565,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   title: 'Sistem Pendukung Keputusan Pemilihan Jenis Layanan Laundry Sepatu',
   category: 'Desktop',
   status: 'Selesai',
-  year: '2026',
+  year: '2025',
   summary:
     'Aplikasi desktop Sistem Pendukung Keputusan (SPK) untuk membantu menentukan rekomendasi jenis layanan laundry sepatu berdasarkan kondisi sepatu menggunakan metode Simple Additive Weighting (SAW).',
   problemStatement:
@@ -629,8 +629,8 @@ export const PROJECTS_LIST: ProjectItem[] = [
       slug: 'calculator-pro',
       title: 'Calculator Pro',
       category: 'Mobile',
-      status: 'Latihan',
-      year: '2026',
+      status: 'Selesai',
+      year: '2025',
       summary:
         'Proyek latihan pengembangan aplikasi kalkulator mobile dengan antarmuka modern, fitur perhitungan aritmatika, serta pengelolaan input angka dan operator secara interaktif.',
       problemStatement:
