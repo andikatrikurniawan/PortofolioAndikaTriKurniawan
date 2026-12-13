@@ -103,7 +103,7 @@ export function HeroSection({
               id="hero-heading"
               className="mt-4 max-w-3xl break-words font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-950 dark:text-white min-[375px]:text-4xl sm:text-5xl lg:text-[3.7rem] lg:leading-[1.12]"
             >
-              {PROFILE_DATA.name}
+              {PROFILE_DATA.nameHedline}
               <span className="mt-1 block bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 {PROFILE_DATA.headline}
               </span>

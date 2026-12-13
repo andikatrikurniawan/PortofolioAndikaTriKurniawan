@@ -4,6 +4,7 @@ export type SkillCategory = 'Mobile' | 'Frontend' | 'Desktop Development' | 'Dat
 
 export interface ProfileData {
   name: string;
+  nameHedline: string;
   initials: string;
   photoUrl: string;
   headline: string;
@@ -97,6 +98,7 @@ export interface ProjectItem {
 
 export const PROFILE_DATA: ProfileData = {
   name: 'Andika Tri Kurniawan, S.Kom.',
+  nameHedline: 'Andika Tri Kurniawan',
   initials: 'ATK',
   photoUrl: '/assets/aistudio/PasPhotoDika_bd98baae.jpeg',
   headline: 'Software Development & Mobile Application Developer',
