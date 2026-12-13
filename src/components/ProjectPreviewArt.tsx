@@ -214,20 +214,50 @@ export function ProjectPreviewArt({
   if (variant === 'warung') {
   const warungImages: PreviewImage[] = [
     {
-      src: '/assets/image/warkopHome.png',
-      alt: 'Halaman Utama Warung Dayat',
-      title: 'Halaman Utama',
+      src: '/assets/image/Tampilan Awal.png',
+      alt: 'Halaman Awal Warung Dayat',
+      title: 'Halaman Awal',
     },
     {
-      src: '/assets/image/warkopMenu.png',
-      alt: 'Menu Warung Dayat',
-      title: 'Menu Produk',
+      src: '/assets/image/Halaman Login.png',
+      alt: 'Halaman Login',
+      title: 'Halaman Login',
     },
     {
-      src: '/assets/image/warkopCart.png',
-      alt: 'Keranjang Warung Dayat',
-      title: 'Keranjang Pesanan',
+      src: '/assets/image/Halaman Register.png',
+      alt: 'Halaman Register',
+      title: 'Halaman Register',
     },
+    {
+        src: '/assets/image/Halaman Menu.png',
+        alt: 'Halaman Menu Warung Dayat',
+        title: 'Halaman Menu',
+      },
+      {
+        src: '/assets/image/Detail Pesan.png',
+        alt: 'Detail Pemesanan Warung Dayat',
+        title: 'Detail Pemesanan',
+      },
+      {
+        src: '/assets/image/Keranjang.png',
+        alt: 'Halaman Keranjang Warung Dayat',
+        title: 'Halaman Keranjang',
+      },
+      {
+        src: '/assets/image/Halaman Pembayaran.png',
+        alt: 'Halaman Pembayaran Warung Dayat',
+        title: 'Halaman Pembayaran',
+      },
+      {
+        src: '/assets/image/Profile Pengguna.png',
+        alt: 'Profile Pengguna Warung Dayat',
+        title: 'Halaman Profile Pengguna',
+      },
+      {
+        src: '/assets/image/Halaman Informasi.png',
+        alt: 'Halaman Informasi Warung Dayat',
+        title: 'Halaman Informasi',
+      },
   ];
 
   return (
