@@ -178,8 +178,8 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
         </div>
 
         {/* Certificates (FR-08) */}
-        <Reveal className="mt-14">
-          <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
+        <div className="mt-14">
+          <Reveal className="flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
             <div className="max-w-lg">
               <div className="flex items-center gap-2.5">
                 <Award className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
@@ -217,7 +217,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           <div
             data-testid="certificates-grid"
@@ -269,7 +269,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
               </article>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <CertificateModal
