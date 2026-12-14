@@ -539,7 +539,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     title: 'Aplikasi To Do List',
     category: 'Mobile',
     status: 'Selesai',
-    year: '2026',
+    year: 'Juni 2026 - November 2026',
     summary:
       'Aplikasi pengelolaan daftar tugas harian berbasis Flutter dengan penyimpanan lokal SQLite agar catatan tetap tersimpan tanpa koneksi internet.',
     problemStatement:
@@ -567,7 +567,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   title: 'Sistem Pendukung Keputusan Pemilihan Jenis Layanan Laundry Sepatu',
   category: 'Desktop',
   status: 'Selesai',
-  year: '2025',
+  year: 'Maret 2026 - Juni 2026',
   summary:
     'Aplikasi desktop Sistem Pendukung Keputusan (SPK) untuk membantu menentukan rekomendasi jenis layanan laundry sepatu berdasarkan kondisi sepatu menggunakan metode Simple Additive Weighting (SAW).',
   problemStatement:
@@ -604,7 +604,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     title: 'Warung Dayat Mobile App',
     category: 'Mobile',
     status: 'Berjalan',
-    year: '2026',
+    year: 'Oktober 2026 - Sekarang',
     summary:
       'Aplikasi mobile bertema warung dengan navigasi kategori menu, pengelolaan keranjang belanja, dan konsep pemindaian/tampilan QR untuk kemudahan transaksi.',
     problemStatement:
@@ -632,7 +632,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       title: 'Calculator Pro',
       category: 'Mobile',
       status: 'Selesai',
-      year: '2025',
+      year: 'Agustus 2025 - September 2025',
       summary:
         'Proyek latihan pengembangan aplikasi kalkulator mobile dengan antarmuka modern, fitur perhitungan aritmatika, serta pengelolaan input angka dan operator secara interaktif.',
       problemStatement:
@@ -666,7 +666,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   title: 'Sistem Inventarisasi Peminjaman Barang Sekolah',
   category: 'Desktop',
   status: 'Selesai',
-  year: '2025',
+  year: 'September 2025 - Desember 2025',
   summary:
     'Aplikasi desktop untuk membantu proses pengelolaan inventarisasi dan peminjaman barang sekolah, yang dikembangkan sebagai proyek Kuliah Kerja Praktek (KKP) di SDN 14 Ciracas.',
   problemStatement:
