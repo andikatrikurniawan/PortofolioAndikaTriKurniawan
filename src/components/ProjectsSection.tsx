@@ -42,14 +42,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       aria-labelledby="projects-heading"
       className="border-b border-slate-200 dark:border-slate-800/80"
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
             Inventaris Karya & Studi Kasus
           </p>
           <h2
             id="projects-heading"
-            className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl [text-wrap:balance]"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white min-[375px]:text-3xl sm:text-4xl [text-wrap:balance]"
           >
             Proyek pengembangan aplikasi Mobile, Web dan Desktop
           </h2>
@@ -59,13 +59,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         </Reveal>
 
         {/* Filter & Search Toolbar */}
-        <Reveal delay={0.06} className="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
+        <Reveal delay={0.06} className="mt-8 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#111827] sm:gap-4 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {/* Category Filter */}
             <div
               role="group"
               aria-label="Filter kategori proyek"
-              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#0B1120]"
+              className="flex w-full flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:w-auto dark:border-slate-800 dark:bg-[#0B1120]"
             >
               {CATEGORIES.map((category) => {
                 const active = selectedCategory === category;
@@ -75,7 +75,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+                    className={`min-h-[36px] flex-1 rounded-lg px-2.5 py-1.5 text-center text-xs font-medium transition-colors whitespace-nowrap sm:flex-initial sm:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
                       active
                         ? 'bg-white text-slate-900 shadow-xs dark:bg-sky-500 dark:text-slate-950'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -88,7 +88,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             </div>
 
             {/* Status Filter Select */}
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center gap-2 sm:w-auto">
               <label
                 htmlFor="project-status-filter"
                 className="text-xs font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap"
@@ -99,7 +99,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 id="project-status-filter"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value as 'Semua' | ProjectStatus)}
-                className="min-h-[38px] rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-[#0B1120] dark:text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                className="min-h-[38px] w-full flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 sm:w-auto sm:flex-initial dark:border-slate-700 dark:bg-[#0B1120] dark:text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
               >
                 {STATUSES.map((status) => (
                   <option key={status} value={status}>
@@ -161,7 +161,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               return (
                 <article
                   key={project.id}
-                  className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-sky-500/50 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50 ${
+                  className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-sky-500/50 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50 sm:p-5 ${
                     isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
                   }`}
                 >
@@ -173,7 +173,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     />
 
                     {/* Unboxed Metadata Line per Zero-Pill Discipline */}
-                    <div className="mt-5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-medium text-sky-600 dark:text-sky-400">
                         {project.category}
                       </span>
@@ -183,7 +183,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       <span className="font-mono tabular-nums">{project.year}</span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
+                    <h3 className="mt-2 font-display text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                       {project.title}
                     </h3>
 
@@ -193,7 +193,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <span className="min-w-0 flex-1 break-words font-mono text-xs text-slate-500 dark:text-slate-400">
                       {project.technologies.join(' · ')}
                     </span>
 

@@ -34,7 +34,7 @@ export function GitHubLanguageMiniChart({
   return (
     <div
       data-testid="skills-github-chart"
-      className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]"
+      className="mt-10 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:mt-12 sm:p-6"
     >
       {/* Header Row */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">

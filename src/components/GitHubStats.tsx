@@ -107,44 +107,44 @@ export function GitHubStats({ username = 'andikatrikurniawan' }: GitHubStatsProp
       {stats && (
         <div data-testid="github-stats-content" className="mt-8 space-y-8">
           {/* 4-column Summary Metrics */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Repositori Publik</p>
               <p
                 data-testid="github-total-repos"
-                className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white"
+                className="mt-1.5 font-display text-xl font-bold tabular-nums text-slate-900 dark:text-white sm:text-2xl"
               >
                 {stats.publicRepos}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Total Stars</p>
               <p
                 data-testid="github-total-stars"
-                className="mt-1.5 flex items-center gap-2 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white"
+                className="mt-1.5 flex items-center gap-2 font-display text-xl font-bold tabular-nums text-slate-900 dark:text-white sm:text-2xl"
               >
-                <Star className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                <Star className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>{stats.totalStars}</span>
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Total Forks</p>
               <p
                 data-testid="github-total-forks"
-                className="mt-1.5 flex items-center gap-2 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white"
+                className="mt-1.5 flex items-center gap-2 font-display text-xl font-bold tabular-nums text-slate-900 dark:text-white sm:text-2xl"
               >
-                <GitFork className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                <GitFork className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>{stats.totalForks}</span>
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-5">
               <p className="text-xs text-slate-500 dark:text-slate-400">Bahasa Terbanyak</p>
               <p
                 data-testid="github-top-language"
-                className="mt-1.5 truncate font-display text-2xl font-bold text-slate-900 dark:text-white"
+                className="mt-1.5 truncate font-display text-lg font-bold text-slate-900 dark:text-white sm:text-2xl"
               >
                 {topLanguageLabel}
               </p>
@@ -154,7 +154,7 @@ export function GitHubStats({ username = 'andikatrikurniawan' }: GitHubStatsProp
           {/* Languages Breakdown + Recent Repositories */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Most Used Languages */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] lg:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-5">
               <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">
                 Bahasa Pemrograman Terbanyak
               </h4>
@@ -190,16 +190,16 @@ export function GitHubStats({ username = 'andikatrikurniawan' }: GitHubStatsProp
                     {stats.topLanguages.map((lang, idx) => (
                       <li
                         key={lang.language}
-                        className="flex items-center justify-between py-2.5 text-sm first:pt-0 last:pb-0"
+                        className="flex items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
                       >
-                        <span className="flex items-center gap-2.5 font-medium text-slate-800 dark:text-slate-200">
+                        <span className="flex min-w-0 items-center gap-2.5 font-medium text-slate-800 dark:text-slate-200">
                           <span
                             aria-hidden="true"
-                            className={`h-2.5 w-2.5 rounded-xs ${LANGUAGE_SWATCHES[idx % LANGUAGE_SWATCHES.length]}`}
+                            className={`h-2.5 w-2.5 shrink-0 rounded-xs ${LANGUAGE_SWATCHES[idx % LANGUAGE_SWATCHES.length]}`}
                           />
-                          <span>{lang.language}</span>
+                          <span className="truncate">{lang.language}</span>
                         </span>
-                        <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                        <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
                           {lang.count} repo · {lang.percentage}%
                         </span>
                       </li>
@@ -210,8 +210,8 @@ export function GitHubStats({ username = 'andikatrikurniawan' }: GitHubStatsProp
             </div>
 
             {/* Top / Recent Public Repositories */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] lg:col-span-7">
-              <div className="flex items-baseline justify-between gap-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">
                   Repositori Publik Terbaru
                 </h4>
@@ -236,10 +236,10 @@ export function GitHubStats({ username = 'andikatrikurniawan' }: GitHubStatsProp
                           href={repo.html_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400"
+                          className="inline-flex min-w-0 max-w-full items-center gap-1.5 font-display text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400"
                         >
-                          <span>{repo.name}</span>
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="truncate">{repo.name}</span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         </a>
 
                         <div className="flex items-center gap-3 font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">

@@ -24,17 +24,17 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-slate-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0B1120]/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
-          className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 rounded-sm"
+          className="min-w-0 truncate font-display text-sm font-bold tracking-tight text-slate-900 dark:text-white sm:text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500 rounded-sm"
         >
           {PROFILE_DATA.name}
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-6 lg:gap-7">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -61,11 +61,11 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Primary CTA Action + Mobile Hamburger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 sm:gap-2 sm:px-4 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 whitespace-nowrap shrink-0"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Lihat CV</span>
@@ -93,9 +93,9 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Navigasi seluler"
-          className="border-t border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-[#0B1120] md:hidden"
+          className="border-t border-slate-200 bg-slate-50/95 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-[#0B1120]/95 md:hidden"
         >
-          <div className="flex flex-col gap-1">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (

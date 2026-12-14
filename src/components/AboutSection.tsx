@@ -31,33 +31,47 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
       aria-labelledby="about-heading"
       className="border-b border-slate-200 dark:border-slate-800/80"
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
             Tentang Saya & Latar Belakang
           </p>
           <h2
             id="about-heading"
-            className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl [text-wrap:balance]"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white min-[375px]:text-3xl sm:text-4xl [text-wrap:balance]"
           >
             Membangun perangkat lunak yang terstruktur dan mudah digunakan
           </h2>
         </Reveal>
 
         {/* About Narrative + Career Interests */}
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <Reveal delay={0.05} className="space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 lg:col-span-7">
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-10">
+          <Reveal delay={0.05} className="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base lg:col-span-7">
             {PROFILE_DATA.aboutParagraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </Reveal>
 
-          <Reveal delay={0.12} className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] lg:col-span-5">
+          <Reveal delay={0.12} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-5">
             <div className="mb-5 flex items-center gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
+              {onOpenPhoto ? (
+                <button
+                  type="button"
+                  onClick={onOpenPhoto}
+                  aria-label={`Perbesar foto profil ${PROFILE_DATA.name}`}
+                  className="shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                >
+                  <ProfileAvatar
+                    alt={`Foto profil ${PROFILE_DATA.name}`}
+                    className="h-20 w-[60px] rounded-xl border border-slate-200 transition-opacity hover:opacity-90 dark:border-slate-700"
+                  />
+                </button>
+              ) : (
                 <ProfileAvatar
                   alt={`Foto profil ${PROFILE_DATA.name}`}
                   className="h-20 w-[60px] rounded-xl border border-slate-200 transition-opacity hover:opacity-90 dark:border-slate-700"
                 />
+              )}
               <div className="min-w-0">
                 <p className="font-display text-sm font-semibold text-slate-900 dark:text-white">
                   {PROFILE_DATA.name}
@@ -65,7 +79,6 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   {PROFILE_DATA.program} · {PROFILE_DATA.institution}
                 </p>
-                
               </div>
             </div>
 
@@ -100,7 +113,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
               {EDUCATION_LIST.map((edu) => (
                 <article
                   key={edu.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]"
+                  className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-6"
                 >
                   <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
                     {edu.degree} · {edu.period}
@@ -138,7 +151,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
 
             <div className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#111827]">
               {EXPERIENCE_LIST.map((exp) => (
-                <article key={exp.id} className="p-6">
+                <article key={exp.id} className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">
                       {exp.title}
@@ -182,7 +195,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
             <div
               role="tablist"
               aria-label="Filter kategori sertifikat"
-              className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#111827] xl:flex-nowrap xl:shrink-0"
+              className="flex w-full flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#111827] xl:w-auto xl:flex-nowrap xl:shrink-0"
             >
               {CERTIFICATE_CATEGORIES.map((category) => {
                 const active = certCategory === category;
@@ -193,7 +206,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCertCategory(category)}
-                    className={`min-h-[34px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
+                    className={`min-h-[36px] rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
                       active
                         ? 'bg-white text-slate-900 shadow-xs dark:bg-sky-500 dark:text-slate-950'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -213,7 +226,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
             {visibleCertificates.map((cert) => (
               <article
                 key={cert.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-sky-500/50 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-sky-500/50 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/50 sm:p-5"
               >
                 <div>
                   <button
@@ -240,7 +253,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-3.5 dark:border-slate-800">
-                  <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-slate-500 dark:text-slate-400">
                     {cert.credentialCode}
                   </span>
                   <button

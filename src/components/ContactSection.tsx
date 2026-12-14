@@ -95,14 +95,14 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
 
   return (
     <section id="contact" aria-labelledby="contact-heading">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
             Kontak Resmi
           </p>
           <h2
             id="contact-heading"
-            className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl [text-wrap:balance]"
+            className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white min-[375px]:text-3xl sm:text-4xl [text-wrap:balance]"
           >
             Mari berdiskusi mengenai peluang kerja atau kolaborasi
           </h2>
@@ -111,11 +111,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           {/* Primary: Formal Contact Form */}
           <Reveal
             delay={0.06}
-            className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] sm:p-8 lg:col-span-8"
+            className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-8 lg:col-span-8"
           >
             {submission ? (
               <div
@@ -129,7 +129,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-mono text-xs font-medium text-sky-600 dark:text-sky-400">
+                    <p className="break-all font-mono text-xs font-medium text-sky-600 dark:text-sky-400">
                       Referensi: {submission.referenceId}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -145,11 +145,11 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                         {submission.topic}
                       </span>{' '}
                       telah dikirim langsung ke{' '}
-                      <span className="font-mono text-xs text-sky-600 dark:text-sky-400">
+                      <span className="break-all font-mono text-xs text-sky-600 dark:text-sky-400">
                         {submission.recipientEmail || PROFILE_DATA.email}
                       </span>{' '}
                       dan balasan akan ditindaklanjuti ke{' '}
-                      <span className="font-mono text-xs text-sky-600 dark:text-sky-400">
+                      <span className="break-all font-mono text-xs text-sky-600 dark:text-sky-400">
                         {submission.senderEmail}
                       </span>
                       .
@@ -364,7 +364,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-70 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
                     >
                       {isSubmitting ? (
                         <>
@@ -387,7 +387,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
           {/* Secondary: Correspondence Info (no static external link cards) */}
           <Reveal
             delay={0.12}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] lg:col-span-4"
+            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-4"
           >
             <div>
               <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">

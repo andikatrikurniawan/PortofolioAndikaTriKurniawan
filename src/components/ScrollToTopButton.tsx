@@ -68,7 +68,7 @@ export function ScrollToTopButton({
       aria-label="Kembali ke atas"
       title="Kembali ke atas"
       data-testid="scroll-to-top-button"
-      className="fixed right-5 bottom-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-900 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:right-8 sm:bottom-8"
+      className="fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-900 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:right-8 sm:bottom-8"
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>

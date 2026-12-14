@@ -59,8 +59,8 @@ function ImageSlider({ images, compact = false }: ImageSliderProps) {
         {images.map((image) => (
           <div
             key={image.src}
-            className={`flex w-full shrink-0 items-center justify-center p-3 ${
-              compact ? 'h-48' : 'h-64 sm:h-80 md:h-96'
+            className={`flex h-full w-full shrink-0 items-center justify-center ${
+              compact ? 'p-2.5 pt-10 pb-8 sm:p-3 sm:pt-10 sm:pb-8' : 'p-3 pt-11 pb-9 sm:p-4 sm:pt-12 sm:pb-10'
             }`}
           >
             <img
@@ -74,7 +74,7 @@ function ImageSlider({ images, compact = false }: ImageSliderProps) {
       </div>
 
       {/* Image Title */}
-      <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-slate-900/75 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+      <div className="absolute left-1/2 top-2.5 max-w-[calc(100%-1.5rem)] -translate-x-1/2 truncate rounded-full bg-slate-900/80 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm sm:top-3 sm:px-4 sm:py-1.5 sm:text-xs">
         {images[activeIndex].title}
       </div>
 
@@ -84,9 +84,9 @@ function ImageSlider({ images, compact = false }: ImageSliderProps) {
           type="button"
           onClick={prevSlide}
           aria-label="Gambar sebelumnya"
-          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/70 p-2.5 text-white shadow-lg transition hover:bg-sky-500"
+          className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-slate-900/70 p-1.5 text-white shadow-lg transition hover:bg-sky-500 sm:left-3 sm:p-2"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       )}
 
@@ -96,31 +96,31 @@ function ImageSlider({ images, compact = false }: ImageSliderProps) {
           type="button"
           onClick={nextSlide}
           aria-label="Gambar selanjutnya"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/70 p-2.5 text-white shadow-lg transition hover:bg-sky-500"
+          className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full bg-slate-900/70 p-1.5 text-white shadow-lg transition hover:bg-sky-500 sm:right-3 sm:p-2"
         >
-          <ChevronRight size={20} />
+          <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       )}
 
       {/* Indicators */}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-2.5 left-3 z-10 flex items-center gap-1.5 sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2">
         {images.map((image, index) => (
           <button
             key={image.src}
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Pilih gambar ${index + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`h-1.5 rounded-full transition-all duration-300 sm:h-2 ${
               activeIndex === index
-                ? 'w-7 bg-sky-500'
-                : 'w-2 bg-white/70 hover:bg-white'
+                ? 'w-5 bg-sky-500 sm:w-7'
+                : 'w-1.5 bg-slate-400/70 hover:bg-white dark:bg-white/60 sm:w-2'
             }`}
           />
         ))}
       </div>
 
       {/* Counter */}
-      <div className="absolute bottom-3 right-3 rounded-full bg-slate-900/70 px-3 py-1 text-xs text-white backdrop-blur-sm">
+      <div className="absolute bottom-2 right-2.5 z-10 rounded-full bg-slate-900/75 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm sm:bottom-3 sm:right-3 sm:px-3 sm:py-1 sm:text-xs">
         {activeIndex + 1} / {images.length}
       </div>
     </div>
@@ -133,8 +133,8 @@ export function ProjectPreviewArt({
   compact = false,
 
 }: ProjectPreviewArtProps) {
-  const heightClass = compact ? 'h-48' : 'h-64';
-  const wrapperClass = `relative flex ${heightClass} w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-800 dark:bg-[#0F172A]`;
+  const heightClass = compact ? 'h-48 sm:h-52' : 'h-56 sm:h-72 md:h-80';
+  const wrapperClass = `relative flex ${heightClass} w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-[#0F172A]`;
 
       // Preview To-Do List
     if (variant === 'todo') {

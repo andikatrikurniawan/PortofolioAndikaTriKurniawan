@@ -29,14 +29,14 @@ export function SplashScreen({ visible, onComplete }: SplashScreenProps) {
       aria-modal="true"
       aria-label="Layar pembuka portofolio Andika Tri Kurniawan"
       data-testid="splash-screen"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B1120] px-6 text-slate-100 transition-opacity duration-300"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B1120] px-4 text-slate-100 transition-opacity duration-300 sm:px-6"
     >
-      <div className="w-full max-w-md border border-slate-800 bg-[#111827] p-8 rounded-2xl text-center">
+      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#111827] p-6 text-center sm:p-8">
         <ProfileAvatar
           alt={`Foto profil ${PROFILE_DATA.name}`}
           className="mx-auto mb-5 h-16 w-16 rounded-2xl border border-slate-700"
         />
-        <h1 className="font-display text-2xl font-bold tracking-tight text-white">
+        <h1 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
           {PROFILE_DATA.name}
         </h1>
         <p className="mt-2 text-sm text-slate-400">

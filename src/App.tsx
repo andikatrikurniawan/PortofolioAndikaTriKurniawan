@@ -81,7 +81,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
+      <div className="min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
       <ReadingProgressBar hidden={showSplash} />
 
       <SplashScreen visible={showSplash} onComplete={handleCompleteSplash} />

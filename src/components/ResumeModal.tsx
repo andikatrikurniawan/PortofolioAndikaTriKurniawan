@@ -58,25 +58,36 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       data-testid="resume-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-2.5 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
-        className="my-auto max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#0B1120] sm:p-6"
+        className="my-auto max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-[#0B1120] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Action Bar */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-          <div>
-            <h2
-              id="resume-modal-title"
-              className="font-display text-lg font-bold text-slate-900 dark:text-white"
+        <div className="mb-4 flex flex-col gap-3 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2
+                id="resume-modal-title"
+                className="font-display text-lg font-bold text-slate-900 dark:text-white"
+              >
+                Curriculum Vitae (CV)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Pratinjau dokumen CV siap unduh dalam format PDF.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Tutup pratinjau CV"
+              onClick={onClose}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 sm:hidden dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              Curriculum Vitae (CV)
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Pratinjau dokumen CV siap unduh dalam format PDF.
-            </p>
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -84,7 +95,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               type="button"
               onClick={() => void handleDownloadPdf()}
               disabled={downloading}
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 disabled:opacity-70 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-700 disabled:opacity-70 sm:flex-initial sm:px-4 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 whitespace-nowrap shrink-0"
             >
               {downloaded ? (
                 <>
@@ -102,7 +113,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
               <span>Cetak</span>
@@ -112,7 +123,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               type="button"
               aria-label="Tutup pratinjau CV"
               onClick={onClose}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:hover:bg-slate-800"
+              className="hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 sm:inline-flex dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -122,17 +133,17 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
         {/* Printable A4 CV Sheet */}
         <div
           id="cv-printable-sheet"
-          className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900 sm:p-10 dark:border-slate-800"
+          className="rounded-xl border border-slate-200 bg-white p-4 text-slate-900 sm:p-8 lg:p-10 dark:border-slate-800"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+          <div className="flex flex-col-reverse items-start justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+              <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                 {PROFILE_DATA.name}
               </h3>
               <p className="mt-1 text-sm font-semibold text-sky-700">
                 {PROFILE_DATA.headline}
               </p>
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-2 break-words text-xs text-slate-600">
                 {PROFILE_DATA.location} · {PROFILE_DATA.email} · {PROFILE_DATA.githubHandle} ·{' '}
                 {PROFILE_DATA.linkedinHandle}
               </p>

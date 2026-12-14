@@ -75,22 +75,22 @@ export function ProfilePhotoModal({ open, onClose }: ProfilePhotoModalProps) {
       aria-modal="true"
       aria-labelledby="profile-photo-modal-title"
       data-testid="profile-photo-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
-        className="my-auto w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827]"
+        className="my-auto max-h-[92vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-          <div>
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800">
+          <div className="min-w-0">
             <h2
               id="profile-photo-modal-title"
               className="font-display text-base font-bold text-slate-900 dark:text-white"
             >
               Foto Profile
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="truncate text-xs text-slate-500 dark:text-slate-400">
               {PROFILE_DATA.name} · {PROFILE_DATA.institution}
             </p>
           </div>
@@ -98,19 +98,19 @@ export function ProfilePhotoModal({ open, onClose }: ProfilePhotoModalProps) {
             type="button"
             aria-label="Tutup foto profil"
             onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="bg-slate-100 p-5 dark:bg-[#0B1120]">
+        <div className="bg-slate-100 p-4 sm:p-5 dark:bg-[#0B1120]">
           {imgError ? (
             <div className="flex aspect-[3/4] w-full items-center justify-center rounded-xl border border-slate-200 bg-sky-500/10 font-display text-4xl font-bold text-sky-600 dark:border-slate-800 dark:text-sky-400">
               {PROFILE_DATA.initials}
             </div>
           ) : (
-            <div className="mx-auto aspect-[3/4] max-h-[62vh] overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800">
+            <div className="mx-auto aspect-[3/4] max-h-[60vh] overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800">
               <img
                 src={PROFILE_DATA.photoUrl}
                 alt={`Foto profil resmi ${PROFILE_DATA.name}`}
@@ -122,7 +122,7 @@ export function ProfilePhotoModal({ open, onClose }: ProfilePhotoModalProps) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
               {PROFILE_DATA.name}

@@ -38,16 +38,16 @@ export function ProjectDetailModal({
       aria-modal="true"
       aria-labelledby="project-detail-title"
       data-testid="project-detail-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-2.5 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
-        className="my-auto max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827] sm:p-8"
+        className="my-auto max-h-[92vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800 sm:gap-4 sm:pb-5">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span className="font-medium text-sky-600 dark:text-sky-400">
                 {project.category}
@@ -59,7 +59,7 @@ export function ProjectDetailModal({
             </div>
             <h2
               id="project-detail-title"
-              className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+              className="mt-2 font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
             >
               {project.title}
             </h2>
@@ -77,7 +77,7 @@ export function ProjectDetailModal({
 
         {/* Visual Mockup Preview */}
         <div className="mt-4">
-          <ProjectPreviewArt variant={project.previewVariant} title={project.title} compact />
+          <ProjectPreviewArt variant={project.previewVariant} title={project.title} />
         </div>
 
         {/* Structured Details matching PRD §7.3 */}
@@ -165,13 +165,13 @@ export function ProjectDetailModal({
         </div>
 
         {/* Footer Navigation between projects + Close */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-          <div className="flex items-center gap-2">
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
             <button
               type="button"
               disabled={!previous}
               onClick={() => previous && onSelectProject(previous)}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               <span>Sebelumnya</span>
@@ -180,7 +180,7 @@ export function ProjectDetailModal({
               type="button"
               disabled={!next}
               onClick={() => next && onSelectProject(next)}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <span>Berikutnya</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -190,7 +190,7 @@ export function ProjectDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[38px] rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+            className="min-h-[40px] w-full rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             Tutup Detail
           </button>

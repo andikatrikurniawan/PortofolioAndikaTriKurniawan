@@ -18,26 +18,26 @@ export function Footer({ onOpenResume }: FooterProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5">
-          <a href="#home" className="hover:text-sky-600 dark:hover:text-sky-400">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#home" className="py-1 hover:text-sky-600 dark:hover:text-sky-400">
             Home
           </a>
-          <a href="#about" className="hover:text-sky-600 dark:hover:text-sky-400">
+          <a href="#about" className="py-1 hover:text-sky-600 dark:hover:text-sky-400">
             About
           </a>
-          <a href="#projects" className="hover:text-sky-600 dark:hover:text-sky-400">
+          <a href="#projects" className="py-1 hover:text-sky-600 dark:hover:text-sky-400">
             Projects
           </a>
-          <a href="#skills" className="hover:text-sky-600 dark:hover:text-sky-400">
+          <a href="#skills" className="py-1 hover:text-sky-600 dark:hover:text-sky-400">
             Skills
           </a>
-          <a href="#contact" className="hover:text-sky-600 dark:hover:text-sky-400">
+          <a href="#contact" className="py-1 hover:text-sky-600 dark:hover:text-sky-400">
             Contact
           </a>
           <button
             type="button"
             onClick={onOpenResume}
-            className="font-medium text-sky-600 hover:underline dark:text-sky-400"
+            className="py-1 font-medium text-sky-600 hover:underline dark:text-sky-400"
           >
             CV PDF
           </button>
