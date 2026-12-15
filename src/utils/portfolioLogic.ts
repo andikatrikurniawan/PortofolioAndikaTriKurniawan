@@ -223,7 +223,7 @@ export async function submitContactMessage({
   const trimmedRecipient = recipientEmail.trim();
   if (!isValidWeb3FormsKey(accessKey)) {
     throw new Error(
-      `Access Key Web3Forms belum diatur. Buat Access Key gratis di https://web3forms.com menggunakan email ${trimmedRecipient}, lalu isi VITE_WEB3FORMS_ACCESS_KEY di file .env.local dan restart server dev.`
+      `Access Key Web3Forms belum diatur. Silakan kirim pesan langsung melalui aplikasi email ke ${trimmedRecipient}.`
     );
   }
 

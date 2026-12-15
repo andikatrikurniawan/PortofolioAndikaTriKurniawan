@@ -13,12 +13,17 @@ import {
 import { PROFILE_DATA } from '../data/portfolioData';
 import {
   buildMailtoHref,
+  isValidWeb3FormsKey,
   submitContactMessage,
   validateContactForm,
   type ContactFormValues,
   type ContactSubmissionResponse
 } from '../utils/portfolioLogic';
 import { Reveal } from './Reveal';
+
+// Web3Forms access key is a public client-side form identifier (not a private secret);
+// keeping it as a fallback ensures builds from Git CI (where .env.local is gitignored) still deliver messages.
+const DEFAULT_WEB3FORMS_ACCESS_KEY = '731e62aa-94c8-46a8-8b5a-4ec4fd28957e';
 
 interface ContactSectionProps {
   onOpenResume: () => void;
@@ -71,20 +76,29 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
     setIsSubmitting(true);
 
     try {
+      const envAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      const resolvedAccessKey = isValidWeb3FormsKey(envAccessKey)
+        ? envAccessKey
+        : DEFAULT_WEB3FORMS_ACCESS_KEY;
+
       const response = await submitContactMessage({
         recipientEmail: PROFILE_DATA.email,
         recipientName: PROFILE_DATA.name,
         values,
-        accessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
+        accessKey: resolvedAccessKey,
         endpoint: import.meta.env.VITE_CONTACT_ENDPOINT
       });
       setSubmission(response);
       setValues(INITIAL_VALUES);
     } catch (err) {
-      setSubmitError(
+      const rawMessage =
         err instanceof Error
           ? err.message
-          : 'Terjadi kesalahan saat mengirim pesan. Silakan coba kembali.'
+          : 'Terjadi kesalahan saat mengirim pesan. Silakan coba kembali.';
+      setSubmitError(
+        /access key/i.test(rawMessage)
+          ? `Layanan pengiriman formulir sedang mengalami kendala sementara. Silakan kirim pesan langsung via aplikasi email ke ${PROFILE_DATA.email}.`
+          : rawMessage
       );
     } finally {
       setIsSubmitting(false);
@@ -217,6 +231,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                       <input
                         id="contact-name"
                         type="text"
+                        autoComplete="name"
                         required
                         disabled={isSubmitting}
                         value={values.name}
@@ -245,6 +260,9 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                       <input
                         id="contact-email"
                         type="email"
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        autoCorrect="off"
                         required
                         disabled={isSubmitting}
                         value={values.email}
