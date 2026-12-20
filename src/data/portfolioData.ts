@@ -155,10 +155,10 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     period: 'Oktober – Desember 2025',
     type: 'Magang',
     description:
-      'Melaksanakan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas dengan mengembangkan solusi untuk membantu pengelolaan inventaris dan peminjaman barang sekolah.',
+      'Melaksanakan kegiatan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas untuk mendukung pengelolaan inventaris dan peminjaman barang sekolah.',
     deliverables: [
-      'Berkolaborasi dengan anggota tim dalam pelaksanaan kegiatan KKP.',
-      'Bertanggung jawab secara mandiri atas pengembangan aplikasi Sistem Inventarisasi Peminjaman Barang Sekolah Berbasis Desktop.',
+      'Melakukan analisis kebutuhan sistem berdasarkan permasalahan pengelolaan inventaris dan peminjaman barang di lingkungan sekolah.',
+      'Merancang dan mengembangkan aplikasi Sistem Inventarisasi Peminjaman Barang Sekolah Berbasis Desktop secara mandiri.',
       'Mengelola penyimpanan dan pengolahan data menggunakan MySQL.'
     ]
   },
