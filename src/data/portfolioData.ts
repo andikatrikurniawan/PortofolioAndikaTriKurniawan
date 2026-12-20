@@ -101,7 +101,7 @@ export const PROFILE_DATA: ProfileData = {
   nameHedline: 'Andika Tri Kurniawan',
   initials: 'ATK',
   photoUrl: '/assets/aistudio/PasPhotoDika_bd98baae.jpeg',
-  headline: 'Software Development & Mobile Application Developer',
+  headline: 'Mobile Application Developer',
   subHeadline: 'Lulusan Baru Teknik Informatika · Universitas Indraprasta PGRI',
   summary:
     'Lulusan baru Teknik Informatika yang mengembangkan aplikasi mobile berbasis Flutter dan sistem perangkat lunak berbasis web dengan fokus pada struktur kode yang rapi, antarmuka yang mudah dipahami, dan solusi yang relevan bagi pengguna.',
@@ -115,7 +115,6 @@ export const PROFILE_DATA: ProfileData = {
     'Flutter & Mobile Application Development',
     'Front-End Web Developer (React JS & TypeScript)',
     'Desktop Application Development (Java & MySQL)',
-    'Software Development',
   ],
   institution: 'Universitas Indraprasta PGRI',
   faculty: 'Fakultas Teknik dan Ilmu Komputer',
@@ -141,7 +140,6 @@ export const EDUCATION_LIST: EducationItem[] = [
     status: 'Lulus / Fresh Graduate',
     highlights: [
       'Mempelajari dasar rekayasa perangkat lunak, struktur data, pemrograman berorientasi objek (Java), serta perancangan basis data relasional (MySQL).',
-      'Mengembangkan proyek aplikasi mobile lintas platform menggunakan Flutter dan manajemen data lokal SQLite.',
       'Menyusun dokumentasi kebutuhan produk (PRD) dan perancangan antarmuka sebelum implementasi kode.'
     ]
   }
