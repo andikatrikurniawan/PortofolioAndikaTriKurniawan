@@ -798,7 +798,7 @@ export const CV_DATA: CvDocumentData = {
   email: 'andikatrikurniawan199@gmail.com',
   websiteUrl: 'https://portofolio-andikatrikurniawan.andikadev.workers.dev',
   summary:
-    'Saya adalah Lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,47, memiliki minat dan fokus pada bidang Software Development, khususnya Mobile Application Development. Memiliki pengalaman dalam pengembangan aplikasi berbasis mobile menggunakan Flutter dan Dart, serta pemanfaatan database SQLite dan Firebase. Memahami konsep pemrograman berorientasi objek, perancangan basis data, dan pengembangan perangkat lunak melalui pengalaman proyek akademik maupun Kuliah Kerja Praktik. Memiliki kemampuan analisis, pemecahan masalah, serta mampu bekerja secara mandiri maupun dalam tim. ',
+    'Lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,47, memiliki minat dan fokus pada bidang Software Development, khususnya Mobile Application Development. Memiliki pengalaman dalam pengembangan aplikasi berbasis mobile menggunakan Flutter dan Dart, serta pemanfaatan database SQLite dan Firebase. Memahami konsep pemrograman berorientasi objek, perancangan basis data, dan pengembangan perangkat lunak melalui pengalaman proyek akademik maupun Kuliah Kerja Praktik. Memiliki kemampuan analisis, pemecahan masalah, serta mampu bekerja secara mandiri maupun dalam tim. ',
   education: {
     institution: 'Universitas Indraprasta PGRI',
     program: 'Teknik Informatika',
