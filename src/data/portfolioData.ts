@@ -148,16 +148,18 @@ export const EDUCATION_LIST: EducationItem[] = [
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
     id: 'exp-mobile',
-    title: 'Kuliah Kerja Praktik (KKP) · SDN 14 Ciracas Jakarta Timur',
+    title: 'Kuliah Kerja Praktik (Magang) · Desktop Application Development',
     organization: 'Pengalaman Akademik',
     period: 'Oktober – Desember 2025',
     type: 'Magang',
     description:
       'Melaksanakan kegiatan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas untuk mendukung pengelolaan inventaris dan peminjaman barang sekolah.',
     deliverables: [
+      'Melaksanakan kegiatan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas untuk mendukung pengelolaan inventaris dan peminjaman barang sekolah.',
       'Melakukan analisis kebutuhan sistem berdasarkan permasalahan pengelolaan inventaris dan peminjaman barang di lingkungan sekolah.',
       'Merancang dan mengembangkan aplikasi Sistem Inventarisasi Peminjaman Barang Sekolah Berbasis Desktop secara mandiri.',
-      'Mengelola penyimpanan dan pengolahan data menggunakan MySQL.'
+      'Mengimplementasikan penyimpanan dan pengolahan data menggunakan MySQL.',
+      'Menyelesaikan pengembangan aplikasi dan melakukan demonstrasi hasil kepada pihak sekolah.'
     ]
   },
 ];
@@ -768,13 +770,12 @@ export const RELEVANT_COURSEWORK_LIST: RelevantCourseworkItem[] = [
 ];
 
 export const SOFT_SKILLS_LIST: string[] = [
-  'Mampu beradaptasi dengan teknologi dan lingkungan baru.',
-  'Mampu menganalisis dan mencari solusi permasalahan.',
-  'Memiliki kemampuan komunikasi dan interpersonal yang sangat baik.',
-  'Memiliki kemauan tinggi untuk mempelajari teknologi baru.',
-  'Kemampuan untuk bekerja secara efektif baik secara mandiri maupun sebagai bagian dari tim.',
-  'Bertanggung jawab terhadap tugas yang diberikan.',
-  'Memiliki pengalaman menjadi ketua pelaksana kegiatan lingkungan.'
+  'Mampu menganalisis permasalahan dan menentukan solusi secara sistematis.',
+  'Mampu beradaptasi dengan lingkungan kerja dan mempelajari teknologi baru.',
+  'Mampu menyampaikan informasi dan berkomunikasi secara efektif.',
+  'Mampu bekerja secara kolaboratif maupun mandiri dalam menyelesaikan tugas.',
+  'Memiliki rasa tanggung jawab dan komitmen terhadap tugas yang diberikan.',
+  'Memiliki pengalaman sebagai ketua pelaksana kegiatan hari kemerdekaan di lingkungan rumah.'
 ];
 
 export const LANGUAGE_LIST: CvLanguageItem[] = [
@@ -813,7 +814,7 @@ export const CV_DATA: CvDocumentData = {
   technicalSkills: [
     { label: 'Bahasa Pemrograman', value: 'Dart, Java, TypeScript, JavaScript' },
     { label: 'Frameworks', value: 'Flutter, React' },
-    { label: 'Database', value: 'MySQL' },
+    { label: 'Database', value: 'MySQL, SQLite, Firebase' },
     { label: 'Web Technologies', value: 'HTML, CSS, Tailwind CSS' },
     { label: 'Development Tools', value: 'VS Code, Android Studio, NetBeans, Git & GitHub' },
     { label: 'AI Assisted Development', value: 'ChatGPT, Antigravity, Claude' }
@@ -825,7 +826,8 @@ export const CV_DATA: CvDocumentData = {
       'Melaksanakan kegiatan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas untuk mendukung pengelolaan inventaris dan peminjaman barang sekolah.',
       'Melakukan analisis kebutuhan sistem berdasarkan permasalahan pengelolaan inventaris dan peminjaman barang di lingkungan sekolah.',
       'Merancang dan mengembangkan aplikasi Sistem Inventarisasi Peminjaman Barang Sekolah Berbasis Desktop secara mandiri.',
-      'Mengimplementasikan penyimpanan dan pengolahan data menggunakan MySQL.'
+      'Mengimplementasikan penyimpanan dan pengolahan data menggunakan MySQL.',
+      'Menyelesaikan pengembangan aplikasi dan melakukan demonstrasi hasil kepada pihak sekolah.'
     ]
   },
   academicProject: {

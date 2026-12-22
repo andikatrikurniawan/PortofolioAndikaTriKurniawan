@@ -170,7 +170,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
                   </p>
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                     {exp.deliverables.map((del) => (
-                      <li key={del}>— {del}</li>
+                      <li key={del}>· {del}</li>
                     ))}
                   </ul>
                 </article>

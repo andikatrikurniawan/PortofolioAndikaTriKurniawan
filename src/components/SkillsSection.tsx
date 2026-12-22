@@ -117,7 +117,7 @@ export function SkillsSection() {
                     Soft Skills
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Kompetensi interpersonal, adaptasi, dan kerja sama tim.
+                    Kompetensi interpersonal, Adaptability, Problem Solving & TeamWork.
                   </p>
                 </div>
               </div>
