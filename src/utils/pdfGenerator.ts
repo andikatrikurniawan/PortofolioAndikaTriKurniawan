@@ -1,9 +1,6 @@
 import {
-  EDUCATION_LIST,
-  EXPERIENCE_LIST,
+  CV_DATA,
   PROFILE_DATA,
-  PROJECTS_LIST,
-  SKILLS_LIST,
   type CertificateItem
 } from '../data/portfolioData';
 
@@ -26,13 +23,18 @@ const CONTENT_W = RIGHT_X - MARGIN_X; // 503
 const TOP_Y = 796;
 const BOTTOM_Y = 48;
 
-// Colors matching #cv-printable-sheet (Slate 900, Sky 700, Slate 700, Slate 600, Slate 500, Slate 200)
+// Colors matching the green-accented 2-page CV design
 const COLOR_SLATE_900 = '0.059 0.090 0.165';
 const COLOR_SKY_700 = '0.012 0.412 0.631';
 const COLOR_SLATE_700 = '0.200 0.255 0.333';
 const COLOR_SLATE_600 = '0.278 0.333 0.412';
 const COLOR_SLATE_500 = '0.392 0.455 0.545';
 const COLOR_SLATE_200 = '0.886 0.910 0.941';
+const COLOR_CV_GREEN = '0.082 0.420 0.169';
+const COLOR_CV_GREEN_ACCENT = '0.110 0.490 0.192';
+const COLOR_CV_RED = '0.840 0.130 0.130';
+const COLOR_CV_PILL_BG = '0.820 0.835 0.855';
+const COLOR_WHITE = '1.000 1.000 1.000';
 
 function encodeWinAnsiBytes(input: string): Uint8Array {
   const bytes: number[] = [];
@@ -42,6 +44,8 @@ function encodeWinAnsiBytes(input: string): Uint8Array {
       bytes.push(code);
     } else if (code === 0x0a || code === 0x0d || code === 0x09) {
       bytes.push(code);
+    } else if (code === 0x2022) {
+      bytes.push(0x95); // bullet •
     } else if (code === 0x00b7) {
       bytes.push(0xb7); // middle dot ·
     } else if (code === 0x2013) {
@@ -208,70 +212,81 @@ function concatUint8Arrays(chunks: Uint8Array[]): Uint8Array {
 export function buildCvLines(): PdfLineItem[] {
   const lines: PdfLineItem[] = [];
 
-  lines.push({ text: PROFILE_DATA.name.toUpperCase(), size: 18, bold: true, gapAfter: 4 });
-  lines.push({ text: `${PROFILE_DATA.headline} | ${PROFILE_DATA.location}`, size: 10, gapAfter: 2 });
+  lines.push({ text: CV_DATA.fullName, size: 18, bold: true, gapAfter: 4 });
+  lines.push({ text: CV_DATA.roleTitle, size: 10, gapAfter: 2 });
   lines.push({
-    text: `${PROFILE_DATA.location} · ${PROFILE_DATA.email} · ${PROFILE_DATA.githubHandle} · ${PROFILE_DATA.linkedinHandle}`,
+    text: `${CV_DATA.phone} · ${CV_DATA.email} · ${CV_DATA.websiteUrl}`,
     size: 8.5,
     gapAfter: 10
   });
 
   lines.push({ text: 'RINGKASAN PROFIL', size: 9, bold: true, gapAfter: 4 });
-  for (const l of wrapTextByWidth(PROFILE_DATA.summary, 9, CONTENT_W)) {
+  for (const l of wrapTextByWidth(CV_DATA.summary, 9, CONTENT_W)) {
     lines.push({ text: l, size: 9, gapAfter: 3 });
   }
   lines.push({ text: '', size: 8, gapAfter: 6 });
 
-  lines.push({ text: 'PENDIDIKAN', size: 9, bold: true, gapAfter: 4 });
-  for (const edu of EDUCATION_LIST) {
-    lines.push({
-      text: `${edu.institution} — ${edu.degree} ${edu.program}`,
-      size: 9.5,
-      bold: true,
-      gapAfter: 2
-    });
-    lines.push({ text: `Status: ${edu.status} (${edu.period})`, size: 8.5, gapAfter: 4 });
-  }
-  lines.push({ text: '', size: 8, gapAfter: 6 });
+  lines.push({ text: 'EDUCATION', size: 9, bold: true, gapAfter: 4 });
+  lines.push({
+    text: `${CV_DATA.education.institution} — ${CV_DATA.education.program} (${CV_DATA.education.period}) · IPK ${CV_DATA.education.gpa}`,
+    size: 9.5,
+    bold: true,
+    gapAfter: 4
+  });
 
-  lines.push({ text: 'KETERAMPILAN TEKNIS', size: 9, bold: true, gapAfter: 4 });
-  const categories = ['Mobile', 'Frontend', 'Database', 'Tools'] as const;
-  for (const cat of categories) {
-    const items = SKILLS_LIST.filter((s) => s.category === cat)
-      .map((s) => s.name)
-      .join(', ');
-    if (items) {
-      lines.push({ text: `${cat}: ${items}`, size: 9, gapAfter: 3 });
-    }
-  }
-  lines.push({ text: '', size: 8, gapAfter: 6 });
-
-  lines.push({ text: 'PROYEK PORTOFOLIO', size: 9, bold: true, gapAfter: 4 });
-  for (const proj of PROJECTS_LIST) {
-    lines.push({
-      text: `${proj.title} (${proj.category} · ${proj.status} · ${proj.year})`,
-      size: 9.5,
-      bold: true,
-      gapAfter: 2
-    });
-    for (const l of wrapTextByWidth(`${proj.summary} (${proj.technologies.join(', ')})`, 8.5, CONTENT_W)) {
-      lines.push({ text: l, size: 8.5, gapAfter: 2.5 });
-    }
-    lines.push({ text: '', size: 6, gapAfter: 4 });
+  lines.push({ text: 'RELEVANT COURSEWORK', size: 9, bold: true, gapAfter: 4 });
+  for (const course of CV_DATA.relevantCoursework) {
+    lines.push({ text: course, size: 8.5, gapAfter: 2 });
   }
 
-  lines.push({ text: 'PENGALAMAN & AKTIVITAS', size: 9, bold: true, gapAfter: 4 });
-  for (const exp of EXPERIENCE_LIST) {
+  lines.push({ text: 'TECHNICAL SKILLS', size: 9, bold: true, gapAfter: 4 });
+  for (const group of CV_DATA.technicalSkills) {
+    lines.push({ text: `${group.label}: ${group.value}`, size: 9, gapAfter: 3 });
+  }
+
+  lines.push({ text: 'WORK EXPERIENCES', size: 9, bold: true, gapAfter: 4 });
+  lines.push({
+    text: `${CV_DATA.workExperience.title} (${CV_DATA.workExperience.period})`,
+    size: 9.5,
+    bold: true,
+    gapAfter: 2
+  });
+  for (const b of CV_DATA.workExperience.bullets) {
+    lines.push({ text: b, size: 8.5, gapAfter: 2 });
+  }
+
+  lines.push({ text: 'ACADEMIC PROJECTS', size: 9, bold: true, gapAfter: 4 });
+  lines.push({
+    text: `${CV_DATA.academicProject.title} (${CV_DATA.academicProject.period})`,
+    size: 9.5,
+    bold: true,
+    gapAfter: 2
+  });
+  lines.push({ text: CV_DATA.academicProject.description, size: 8.5, gapAfter: 4 });
+
+  lines.push({ text: 'SOFT SKILLS', size: 9, bold: true, gapAfter: 4 });
+  for (const skill of CV_DATA.softSkills) {
+    lines.push({ text: skill, size: 8.5, gapAfter: 2 });
+  }
+
+  lines.push({ text: 'CERTIFICATIONS & TRAINING', size: 9, bold: true, gapAfter: 4 });
+  for (const cert of CV_DATA.certifications) {
+    lines.push({ text: `${cert.title} — ${cert.meta}`, size: 8.5, gapAfter: 2 });
+  }
+
+  lines.push({ text: 'PROJECTS', size: 9, bold: true, gapAfter: 4 });
+  for (const proj of CV_DATA.projects) {
     lines.push({
-      text: `${exp.title} — ${exp.organization} (${exp.period})`,
-      size: 9.5,
+      text: `${proj.title} (${proj.period}) · ${proj.technologies.join(' · ')} | ${proj.status}`,
+      size: 9,
       bold: true,
-      gapAfter: 2
+      gapAfter: 3
     });
-    for (const l of wrapTextByWidth(exp.description, 8.5, CONTENT_W)) {
-      lines.push({ text: l, size: 8.5, gapAfter: 2.5 });
-    }
-    lines.push({ text: '', size: 6, gapAfter: 4 });
+  }
+
+  lines.push({ text: 'LANGUAGE', size: 9, bold: true, gapAfter: 4 });
+  for (const lang of CV_DATA.languages) {
+    lines.push({ text: `${lang.name} — ${lang.level}`, size: 8.5, gapAfter: 2 });
   }
 
   return lines;
@@ -279,29 +294,15 @@ export function buildCvLines(): PdfLineItem[] {
 
 class CvPdfLayoutEngine {
   public readonly pages: string[][] = [[]];
-  private y = TOP_Y;
+  private currentPageIdx = 0;
 
   private get ops(): string[] {
-    return this.pages[this.pages.length - 1];
+    return this.pages[this.currentPageIdx];
   }
 
-  public ensureSpace(neededPt: number): void {
-    if (this.y - neededPt < BOTTOM_Y) {
-      this.pages.push([]);
-      this.y = TOP_Y;
-    }
-  }
-
-  public advance(deltaPt: number): void {
-    this.y -= deltaPt;
-  }
-
-  public get currentY(): number {
-    return this.y;
-  }
-
-  public setY(nextY: number): void {
-    this.y = nextY;
+  public addPage(): void {
+    this.pages.push([]);
+    this.currentPageIdx = this.pages.length - 1;
   }
 
   public drawText(
@@ -353,213 +354,347 @@ class CvPdfLayoutEngine {
     this.drawText(text, rightX - width, y, size, color, bold);
   }
 
-  public drawRule(y: number): void {
-    this.ops.push(`${COLOR_SLATE_200} RG`);
+  public drawRule(x1: number, x2: number, y: number, color = COLOR_SLATE_200): void {
+    this.ops.push(`${color} RG`);
     this.ops.push('0.75 w');
-    this.ops.push(`${MARGIN_X} ${y.toFixed(2)} m ${RIGHT_X} ${y.toFixed(2)} l S`);
+    this.ops.push(`${x1.toFixed(2)} ${y.toFixed(2)} m ${x2.toFixed(2)} ${y.toFixed(2)} l S`);
   }
 
-  public drawSectionHeading(title: string): void {
-    this.ensureSpace(24);
-    this.drawText(title, MARGIN_X, this.y, 8.5, COLOR_SLATE_500, true);
-    this.y -= 14;
+  public drawFilledRect(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    color: string
+  ): void {
+    this.ops.push(`${color} rg`);
+    this.ops.push(`${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
   }
 
-  public drawPhotoBox(hasPhotoImage: boolean): void {
-    const boxW = 54;
-    const boxH = 72;
-    const boxX = RIGHT_X - boxW;
-    const boxY = TOP_Y - boxH + 10;
+  public drawCirclePath(cx: number, cy: number, r: number): void {
+    const k = 0.5522847498 * r;
+    this.ops.push(`${(cx + r).toFixed(2)} ${cy.toFixed(2)} m`);
+    this.ops.push(
+      `${(cx + r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx + k).toFixed(2)} ${(cy + r).toFixed(2)} ${cx.toFixed(2)} ${(cy + r).toFixed(2)} c`
+    );
+    this.ops.push(
+      `${(cx - k).toFixed(2)} ${(cy + r).toFixed(2)} ${(cx - r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx - r).toFixed(2)} ${cy.toFixed(2)} c`
+    );
+    this.ops.push(
+      `${(cx - r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx - k).toFixed(2)} ${(cy - r).toFixed(2)} ${cx.toFixed(2)} ${(cy - r).toFixed(2)} c`
+    );
+    this.ops.push(
+      `${(cx + k).toFixed(2)} ${(cy - r).toFixed(2)} ${(cx + r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx + r).toFixed(2)} ${cy.toFixed(2)} c`
+    );
+  }
 
-    if (hasPhotoImage) {
+  public drawBulletCircle(cx: number, cy: number, r: number, color: string): void {
+    this.ops.push(`${color} rg`);
+    this.drawCirclePath(cx, cy, r);
+    this.ops.push('f');
+  }
+
+  public drawSectionBanner(title: string, x: number, topY: number, width: number): number {
+    const bannerH = 16;
+    const bottomY = topY - bannerH;
+    this.drawFilledRect(x, bottomY, width, bannerH, COLOR_CV_GREEN);
+    this.drawText(title, x + 6, bottomY + 4.5, 9, COLOR_WHITE, true);
+    return bottomY - 12;
+  }
+
+  public drawCircularPhoto(
+    cx: number,
+    cy: number,
+    radius: number,
+    jpegInfo: JpegInfo | null,
+    hasPhotoImage: boolean
+  ): void {
+    // Red outer ring matching CV portrait
+    this.ops.push(`${COLOR_CV_RED} rg`);
+    this.drawCirclePath(cx, cy, radius + 2.5);
+    this.ops.push('f');
+
+    if (hasPhotoImage && jpegInfo) {
+      const targetW = radius * 2;
+      const targetH = targetW * (jpegInfo.height / jpegInfo.width);
+      const imgX = cx - radius;
+      // Align upper portion (head & shoulders) inside the circle
+      const imgY = cy + radius - targetH * 0.88;
+
       this.ops.push('q');
-      this.ops.push(`${boxW} 0 0 ${boxH} ${boxX} ${boxY} cm`);
+      this.drawCirclePath(cx, cy, radius);
+      this.ops.push('W n');
+      this.ops.push(`${targetW.toFixed(2)} 0 0 ${targetH.toFixed(2)} ${imgX.toFixed(2)} ${imgY.toFixed(2)} cm`);
       this.ops.push('/Im1 Do');
       this.ops.push('Q');
     } else {
       this.ops.push('0.945 0.961 0.976 rg');
-      this.ops.push(`${boxX} ${boxY} ${boxW} ${boxH} re f`);
+      this.drawCirclePath(cx, cy, radius);
+      this.ops.push('f');
       const label = PROFILE_DATA.initials;
-      const w = measureHelveticaPt(label, 12, true);
-      this.drawText(label, boxX + (boxW - w) / 2, boxY + boxH / 2 - 4, 12, COLOR_SKY_700, true);
+      const w = measureHelveticaPt(label, 14, true);
+      this.drawText(label, cx - w / 2, cy - 5, 14, COLOR_SKY_700, true);
     }
 
-    this.ops.push(`${COLOR_SLATE_200} RG`);
-    this.ops.push('0.75 w');
-    this.ops.push(`${boxX} ${boxY} ${boxW} ${boxH} re S`);
+    this.ops.push(`${COLOR_WHITE} RG`);
+    this.ops.push('1.2 w');
+    this.drawCirclePath(cx, cy, radius);
+    this.ops.push('S');
   }
 }
 
 /**
- * Generates a structured, print-aligned A4 PDF 1.4 CV matching the
- * ResumeModal (#cv-printable-sheet) layout, including the formal pas foto
- * when JPEG bytes are provided and automatic pagination if content overflows.
+ * Generates a 2-page A4 PDF 1.4 CV matching the user's green-accented layout
+ * and ResumeModal (#cv-printable-sheet), including circular pas foto,
+ * Contact, Education, Relevant Coursework, Technical Skills, Work Experiences,
+ * Academic Projects, Soft Skills, Certifications & Training, Projects, and Language.
  */
 export function generatePortfolioPdfBytes(options: PortfolioPdfOptions = {}): Uint8Array {
   const jpegInfo = options.photoJpegBytes ? parseJpegInfo(options.photoJpegBytes) : null;
   const hasPhoto = Boolean(jpegInfo && options.photoJpegBytes);
 
   const layout = new CvPdfLayoutEngine();
+  const leftEdge = 34;
+  const rightEdge = 561;
+  const fullW = rightEdge - leftEdge; // 527
 
-  // 1. Header matching #cv-printable-sheet
-  const headerMaxWidth = CONTENT_W - 72; // leave clean room for 54pt photo + 18pt gutter
-  layout.drawPhotoBox(hasPhoto);
+  // ==================== PAGE 1 ====================
+  // 1. Header with circular portrait & name
+  layout.drawCircularPhoto(68, 768, 30, jpegInfo, hasPhoto);
+  layout.drawText(CV_DATA.fullName, 114, 779, 19, COLOR_SLATE_900, true);
+  layout.drawText(CV_DATA.roleTitle, 114, 761, 11.5, COLOR_SLATE_700, false);
+  layout.drawText(CV_DATA.websiteUrl, 114, 745, 8.5, COLOR_SLATE_600, false);
+  layout.drawRule(leftEdge, rightEdge, 725, COLOR_SLATE_200);
 
-  layout.drawText(PROFILE_DATA.name, MARGIN_X, layout.currentY - 4, 18.5, COLOR_SLATE_900, true);
-  layout.advance(21);
-
-  layout.drawText(PROFILE_DATA.headline, MARGIN_X, layout.currentY, 10.5, COLOR_SKY_700, true);
-  layout.advance(14);
-
-  const contactLine = `${PROFILE_DATA.location} · ${PROFILE_DATA.email} · ${PROFILE_DATA.githubHandle} · ${PROFILE_DATA.linkedinHandle}`;
-  const contactLines = wrapTextByWidth(contactLine, 8.5, headerMaxWidth);
-  for (const line of contactLines) {
-    layout.drawText(line, MARGIN_X, layout.currentY, 8.5, COLOR_SLATE_600, false);
-    layout.advance(11.5);
-  }
-
-  const minHeaderBottomY = TOP_Y - 72; // align below photo bottom
-  layout.setY(Math.min(layout.currentY, minHeaderBottomY));
-  layout.drawRule(layout.currentY);
-  layout.advance(18);
-
-  // 2. Ringkasan Profil
-  layout.drawSectionHeading('RINGKASAN PROFIL');
-  const summaryLines = wrapTextByWidth(PROFILE_DATA.summary, 9, CONTENT_W);
+  // 2. Summary paragraph
+  let ySummary = 711;
+  const summaryLines = wrapTextByWidth(CV_DATA.summary, 8.7, fullW);
   for (const line of summaryLines) {
-    layout.ensureSpace(14);
-    layout.drawText(line, MARGIN_X, layout.currentY, 9, COLOR_SLATE_700, false);
-    layout.advance(12.5);
+    layout.drawText(line, leftEdge, ySummary, 8.7, COLOR_SLATE_700, false);
+    ySummary -= 11.5;
   }
-  layout.advance(10);
+  layout.drawRule(leftEdge, rightEdge, ySummary - 2, COLOR_SLATE_200);
 
-  // 3. Pendidikan
-  layout.drawSectionHeading('PENDIDIKAN');
-  for (const edu of EDUCATION_LIST) {
-    const eduTitle = `${edu.institution} — ${edu.degree} ${edu.program}`;
-    const periodWidth = measureHelveticaPt(edu.period, 8, false);
-    const titleLines = wrapTextByWidth(eduTitle, 9.5, CONTENT_W - periodWidth - 28, true);
-    layout.ensureSpace(titleLines.length * 12.5 + 16);
-    titleLines.forEach((line, idx) => {
-      layout.drawText(line, MARGIN_X, layout.currentY, 9.5, COLOR_SLATE_900, true);
+  const colStartY = ySummary - 14;
+  const p1LeftX = leftEdge;
+  const p1LeftW = 198;
+  const p1RightX = 248;
+  const p1RightW = rightEdge - p1RightX; // 313
+
+  // --- Page 1 Left Column ---
+  let ly = layout.drawSectionBanner('CONTACT', p1LeftX, colStartY, p1LeftW);
+  layout.drawText(CV_DATA.phone, p1LeftX + 2, ly, 8.3, COLOR_SLATE_900, false);
+  ly -= 13;
+  layout.drawText(CV_DATA.email, p1LeftX + 2, ly, 8.2, COLOR_SLATE_900, false);
+  ly -= 14;
+
+  // EDUCATION
+  ly = layout.drawSectionBanner('EDUCATION', p1LeftX, ly, p1LeftW);
+  layout.drawText(CV_DATA.education.institution, p1LeftX + 2, ly, 8.8, COLOR_SLATE_900, true);
+  ly -= 12;
+  layout.drawText(CV_DATA.education.program, p1LeftX + 2, ly, 8.3, COLOR_SLATE_700, false);
+  layout.drawRightAlignedText(CV_DATA.education.period, p1LeftX + p1LeftW - 2, ly, 8.3, COLOR_SLATE_700, false);
+  ly -= 12;
+  layout.drawText(`IPK : ${CV_DATA.education.gpa}`, p1LeftX + 2, ly, 8.3, COLOR_SLATE_900, true);
+  ly -= 13;
+  for (const hl of CV_DATA.education.highlights) {
+    const hlLines = wrapTextByWidth(hl, 7.8, p1LeftW - 14);
+    hlLines.forEach((line, idx) => {
       if (idx === 0) {
-        layout.drawRightAlignedText(edu.period, RIGHT_X, layout.currentY, 8, COLOR_SLATE_500, false);
+        layout.drawBulletCircle(p1LeftX + 5, ly + 2.5, 1.4, COLOR_SLATE_900);
       }
-      layout.advance(12.5);
+      layout.drawText(line, p1LeftX + 11, ly, 7.8, COLOR_SLATE_700, false);
+      ly -= 10.2;
     });
-    layout.drawText(`Status: ${edu.status}`, MARGIN_X, layout.currentY, 8.5, COLOR_SLATE_600, false);
-    layout.advance(14);
+    ly -= 2;
   }
-  layout.advance(8);
+  ly -= 6;
 
-  // 4. Keterampilan Teknis (2-column grid matching ResumeModal, excluding Backend)
-  layout.drawSectionHeading('KETERAMPILAN TEKNIS');
-  const skillGroups = ['Mobile', 'Frontend', 'Database', 'Tools'] as const;
-  const colPositions = [MARGIN_X, MARGIN_X + 258];
-  const colMaxWidth = 242;
+  // RELEVANT COURSEWORK
+  ly = layout.drawSectionBanner('RELEVANT COURSEWORK', p1LeftX, ly, p1LeftW);
+  for (const course of CV_DATA.relevantCoursework) {
+    layout.drawBulletCircle(p1LeftX + 5, ly + 2.5, 1.8, COLOR_SLATE_900);
+    layout.drawText(course, p1LeftX + 12, ly, 8.2, COLOR_SLATE_900, false);
+    ly -= 13;
+  }
+  ly -= 6;
 
-  for (let i = 0; i < skillGroups.length; i += 2) {
-    const pair = skillGroups.slice(i, i + 2);
-    let maxLinesInRow = 1;
+  // TECHNICAL SKILLS
+  ly = layout.drawSectionBanner('TECHNICAL SKILLS', p1LeftX, ly, p1LeftW);
+  for (const group of CV_DATA.technicalSkills) {
+    const combined = `${group.label}: ${group.value}`;
+    const skillLines = wrapTextByWidth(combined, 8, p1LeftW - 14);
+    skillLines.forEach((line, idx) => {
+      if (idx === 0) {
+        layout.drawBulletCircle(p1LeftX + 5, ly + 2.5, 1.8, COLOR_SLATE_900);
+      }
+      layout.drawText(line, p1LeftX + 12, ly, 8, COLOR_SLATE_900, false);
+      ly -= 10.6;
+    });
+    ly -= 2.5;
+  }
 
-    const prepared = pair.map((cat, idx) => {
-      const items = SKILLS_LIST.filter((s) => s.category === cat)
-        .map((s) => s.name)
-        .join(', ');
-      const label = `${cat}: `;
-      const labelWidth = measureHelveticaPt(label, 8.5, true);
-      const itemLines = wrapTextByWidth(items, 8.5, colMaxWidth - labelWidth);
-      maxLinesInRow = Math.max(maxLinesInRow, itemLines.length || 1);
-      return { x: colPositions[idx], label, labelWidth, itemLines };
+  // --- Page 1 Right Column ---
+  let ry = layout.drawSectionBanner('WORK EXPERIENCES', p1RightX, colStartY, p1RightW);
+  layout.drawText(CV_DATA.workExperience.title, p1RightX + 2, ry, 8.8, COLOR_SLATE_900, true);
+  layout.drawRightAlignedText(
+    CV_DATA.workExperience.period,
+    p1RightX + p1RightW - 2,
+    ry,
+    8.2,
+    COLOR_SLATE_700,
+    false
+  );
+  ry -= 6;
+  layout.drawRule(p1RightX, rightEdge, ry, COLOR_SLATE_200);
+  ry -= 12;
+
+  for (const bullet of CV_DATA.workExperience.bullets) {
+    const bLines = wrapTextByWidth(bullet, 8.2, p1RightW - 16);
+    bLines.forEach((line, idx) => {
+      if (idx === 0) {
+        layout.drawBulletCircle(p1RightX + 6, ry + 2.5, 2.2, COLOR_SLATE_500);
+      }
+      layout.drawText(line, p1RightX + 14, ry, 8.2, COLOR_SLATE_900, false);
+      ry -= 11;
+    });
+    ry -= 3;
+  }
+  ry -= 8;
+
+  // ACADEMIC PROJECTS
+  ry = layout.drawSectionBanner('ACADEMIC PROJECTS', p1RightX, ry, p1RightW);
+  const acadPeriodW = measureHelveticaPt(CV_DATA.academicProject.period, 8.2, false);
+  const acadTitleLines = wrapTextByWidth(
+    CV_DATA.academicProject.title,
+    8.8,
+    p1RightW - acadPeriodW - 16,
+    true
+  );
+  acadTitleLines.forEach((line, idx) => {
+    layout.drawText(line, p1RightX + 2, ry, 8.8, COLOR_SLATE_900, true);
+    if (idx === 0) {
+      layout.drawRightAlignedText(
+        CV_DATA.academicProject.period,
+        p1RightX + p1RightW - 2,
+        ry,
+        8.2,
+        COLOR_SLATE_700,
+        false
+      );
+    }
+    ry -= 11.5;
+  });
+  layout.drawRule(p1RightX, rightEdge, ry + 4, COLOR_SLATE_200);
+  ry -= 8;
+
+  const acadDescLines = wrapTextByWidth(CV_DATA.academicProject.description, 8.2, p1RightW - 4);
+  for (const line of acadDescLines) {
+    layout.drawText(line, p1RightX + 2, ry, 8.2, COLOR_SLATE_900, false);
+    ry -= 11;
+  }
+  ry -= 10;
+
+  // SOFT SKILLS
+  ry = layout.drawSectionBanner('SOFT SKILLS', p1RightX, ry, p1RightW);
+  for (const skill of CV_DATA.softSkills) {
+    const sLines = wrapTextByWidth(skill, 8.2, p1RightW - 16);
+    sLines.forEach((line, idx) => {
+      if (idx === 0) {
+        layout.drawBulletCircle(p1RightX + 6, ry + 2.5, 2.2, COLOR_CV_GREEN_ACCENT);
+      }
+      layout.drawText(line, p1RightX + 14, ry, 8.2, COLOR_SLATE_900, false);
+      ry -= 11;
+    });
+    ry -= 3;
+  }
+
+  // ==================== PAGE 2 ====================
+  layout.addPage();
+  const p2TopY = 804;
+  const p2LeftX = leftEdge;
+  const p2LeftW = 206;
+  const p2RightX = 258;
+  const p2RightW = rightEdge - p2RightX; // 303
+
+  // --- Page 2 Left Column: CERTIFICATIONS & TRAINING ---
+  let p2ly = layout.drawSectionBanner('CERTIFICATIONS & TRAINING', p2LeftX, p2TopY, p2LeftW);
+  for (const cert of CV_DATA.certifications) {
+    const titleLines = wrapTextByWidth(cert.title, 8.6, p2LeftW - 14, true);
+    titleLines.forEach((line, idx) => {
+      if (idx === 0) {
+        layout.drawBulletCircle(p2LeftX + 5, p2ly + 2.5, 2, COLOR_SLATE_900);
+      }
+      layout.drawText(line, p2LeftX + 12, p2ly, 8.6, COLOR_SLATE_900, true);
+      p2ly -= 11;
     });
 
-    layout.ensureSpace(maxLinesInRow * 12 + 4);
-    const rowStartY = layout.currentY;
+    const metaLines = wrapTextByWidth(cert.meta, 7.8, p2LeftW - 14);
+    for (const line of metaLines) {
+      layout.drawText(line, p2LeftX + 12, p2ly, 7.8, COLOR_SLATE_600, false);
+      p2ly -= 10;
+    }
 
-    for (const cell of prepared) {
-      cell.itemLines.forEach((lineText, lineIdx) => {
-        const drawY = rowStartY - lineIdx * 11.5;
-        if (lineIdx === 0) {
-          layout.drawInlineBoldRegular(
-            cell.label,
-            lineText,
-            cell.x,
-            drawY,
-            8.5,
-            COLOR_SLATE_900,
-            COLOR_SLATE_700
-          );
-        } else {
-          layout.drawText(lineText, cell.x, drawY, 8.5, COLOR_SLATE_700, false);
+    const descLines = wrapTextByWidth(cert.description, 7.8, p2LeftW - 14);
+    for (const line of descLines) {
+      layout.drawText(line, p2LeftX + 12, p2ly, 7.8, COLOR_SLATE_700, false);
+      p2ly -= 10;
+    }
+    p2ly -= 7;
+  }
+
+  // --- Page 2 Right Column: PROJECTS + LANGUAGE ---
+  let p2ry = layout.drawSectionBanner('PROJECTS', p2RightX, p2TopY, p2RightW);
+  for (const proj of CV_DATA.projects) {
+    layout.drawText(proj.title, p2RightX + 2, p2ry, 8.8, COLOR_SLATE_900, true);
+    layout.drawRightAlignedText(proj.period, rightEdge - 2, p2ry, 8.2, COLOR_SLATE_700, false);
+    p2ry -= 5;
+    layout.drawRule(p2RightX, rightEdge, p2ry, COLOR_SLATE_200);
+    p2ry -= 11;
+
+    for (const bullet of proj.bullets) {
+      const bLines = wrapTextByWidth(bullet, 8.1, p2RightW - 16);
+      bLines.forEach((line, idx) => {
+        if (idx === 0) {
+          layout.drawBulletCircle(p2RightX + 6, p2ry + 2.5, 2.2, COLOR_SLATE_500);
         }
+        layout.drawText(line, p2RightX + 14, p2ry, 8.1, COLOR_SLATE_900, false);
+        p2ry -= 10.6;
       });
+      p2ry -= 2;
     }
 
-    layout.advance(maxLinesInRow * 12 + 5);
-  }
-  layout.advance(10);
-
-  // 5. Proyek Portofolio
-  layout.drawSectionHeading('PROYEK PORTOFOLIO');
-  for (const proj of PROJECTS_LIST) {
-    const metaText = `${proj.category} · ${proj.status} · ${proj.year}`;
-    const metaWidth = measureHelveticaPt(metaText, 8, false);
-    const titleMaxWidth = CONTENT_W - metaWidth - 28;
-    const titleLines = wrapTextByWidth(proj.title, 9.5, titleMaxWidth, true);
-    const bodyLines = wrapTextByWidth(
-      `${proj.summary} (${proj.technologies.join(', ')})`,
-      8.5,
-      CONTENT_W - 6
-    );
-
-    const needed = titleLines.length * 12.5 + bodyLines.length * 11.5 + 8;
-    layout.ensureSpace(needed);
-
-    titleLines.forEach((line, idx) => {
-      layout.drawText(line, MARGIN_X, layout.currentY, 9.5, COLOR_SLATE_900, true);
-      if (idx === 0) {
-        layout.drawRightAlignedText(metaText, RIGHT_X, layout.currentY, 8, COLOR_SLATE_500, false);
-      }
-      layout.advance(12);
-    });
-
-    for (const line of bodyLines) {
-      layout.drawText(line, MARGIN_X, layout.currentY, 8.5, COLOR_SLATE_700, false);
-      layout.advance(11.5);
-    }
-    layout.advance(6);
-  }
-  layout.advance(6);
-
-  // 6. Pengalaman & Aktivitas
-  layout.drawSectionHeading('PENGALAMAN & AKTIVITAS');
-  for (const exp of EXPERIENCE_LIST) {
-    const periodWidth = measureHelveticaPt(exp.period, 8, false);
-    const titleMaxWidth = CONTENT_W - periodWidth - 28;
-    const titleLines = wrapTextByWidth(
-      `${exp.title} — ${exp.organization}`,
-      9.5,
-      titleMaxWidth,
+    // Tech & Status Pill Bar matching PDF
+    const pillH = 16;
+    p2ry -= 2;
+    layout.drawFilledRect(p2RightX + 12, p2ry - pillH + 10, p2RightW - 20, pillH, COLOR_CV_PILL_BG);
+    layout.drawText(
+      proj.technologies.join(' · '),
+      p2RightX + 20,
+      p2ry - 1.5,
+      8,
+      COLOR_SLATE_900,
       true
     );
-    const bodyLines = wrapTextByWidth(exp.description, 8.5, CONTENT_W - 6);
+    layout.drawRightAlignedText(
+      `|   ${proj.status}`,
+      rightEdge - 18,
+      p2ry - 1.5,
+      8,
+      COLOR_SLATE_900,
+      true
+    );
+    p2ry -= pillH + 10;
+  }
 
-    const needed = titleLines.length * 12.5 + bodyLines.length * 11.5 + 8;
-    layout.ensureSpace(needed);
-
-    titleLines.forEach((line, idx) => {
-      layout.drawText(line, MARGIN_X, layout.currentY, 9.5, COLOR_SLATE_900, true);
-      if (idx === 0) {
-        layout.drawRightAlignedText(exp.period, RIGHT_X, layout.currentY, 8, COLOR_SLATE_500, false);
-      }
-      layout.advance(12);
-    });
-
-    for (const line of bodyLines) {
-      layout.drawText(line, MARGIN_X, layout.currentY, 8.5, COLOR_SLATE_700, false);
-      layout.advance(11.5);
-    }
-    layout.advance(6);
+  p2ry -= 4;
+  p2ry = layout.drawSectionBanner('LANGUAGE', p2RightX, p2ry, p2RightW);
+  for (const lang of CV_DATA.languages) {
+    layout.drawBulletCircle(p2RightX + 6, p2ry + 2.5, 2, COLOR_SLATE_900);
+    layout.drawText(lang.name, p2RightX + 14, p2ry, 8.8, COLOR_SLATE_900, true);
+    p2ry -= 11.5;
+    layout.drawText(lang.level, p2RightX + 14, p2ry, 8.2, COLOR_SLATE_700, false);
+    p2ry -= 15;
   }
 
   // Assemble PDF binary objects cleanly (supports multi-page + JPEG XObject)

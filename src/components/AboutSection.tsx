@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Award, Briefcase, FileText, GraduationCap } from 'lucide-react';
+import { Award, BookOpen, Briefcase, FileText, GraduationCap } from 'lucide-react';
 import {
   CERTIFICATE_CATEGORIES,
   CERTIFICATE_LIST,
+  CV_DATA,
   EDUCATION_LIST,
   EXPERIENCE_LIST,
   PROFILE_DATA,
+  RELEVANT_COURSEWORK_LIST,
   type CertificateCategory,
   type CertificateItem
 } from '../data/portfolioData';
@@ -34,7 +36,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
-            Tentang Saya & Latar Belakang
+            PROFESSIONAL SUMMARY
           </p>
           <h2
             id="about-heading"
@@ -105,7 +107,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
             <div className="flex items-center gap-2.5">
               <GraduationCap className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
               <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
-                Pendidikan
+                EDUCATION & ACADEMIC BACKGROUND
               </h3>
             </div>
 
@@ -145,7 +147,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
             <div className="flex items-center gap-2.5">
               <Briefcase className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
               <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
-                Pengalaman & Aktivitas
+                Work Experiences
               </h3>
             </div>
 
@@ -177,6 +179,40 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
           </Reveal>
         </div>
 
+        {/* Relevant Coursework */}
+        <Reveal delay={0.08} className="mt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
+                RELEVANT COURSEWORK
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+              {CV_DATA.education.institution} · IPK {CV_DATA.education.gpa}
+            </p>
+          </div>
+
+          <div
+            data-testid="relevant-coursework-grid"
+            className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {RELEVANT_COURSEWORK_LIST.map((course) => (
+              <div
+                key={course.title}
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition-colors hover:border-sky-500/40 dark:border-slate-800 dark:bg-[#111827] dark:hover:border-sky-500/40"
+              >
+                <span className="min-w-0 text-sm font-medium text-slate-800 dark:text-slate-100">
+                  {course.title}
+                </span>
+                <span className="shrink-0 rounded-lg bg-sky-500/10 px-2.5 py-1 font-mono text-xs font-bold text-sky-600 dark:text-sky-400">
+                  {course.grade}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
         {/* Certificates (FR-08) */}
         <div className="mt-14">
           <Reveal className="flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
@@ -184,7 +220,7 @@ export function AboutSection({ onOpenPhoto }: AboutSectionProps) {
               <div className="flex items-center gap-2.5">
                 <Award className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
                 <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
-                  Sertifikat & Pelatihan ({CERTIFICATE_LIST.length})
+                  CERTIFICATIONS & TRAINING ({CERTIFICATE_LIST.length})
                 </h3>
               </div>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

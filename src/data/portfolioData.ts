@@ -101,14 +101,14 @@ export const PROFILE_DATA: ProfileData = {
   nameHedline: 'Andika Tri Kurniawan',
   initials: 'ATK',
   photoUrl: '/assets/aistudio/PasPhotoDika_bd98baae.jpeg',
-  headline: 'Mobile Application Developer',
+  headline: 'Mobile Application Development',
   subHeadline: 'Lulusan Baru Teknik Informatika · Universitas Indraprasta PGRI',
   summary:
     'Lulusan baru Teknik Informatika yang mengembangkan aplikasi mobile berbasis Flutter dan sistem perangkat lunak berbasis web dengan fokus pada struktur kode yang rapi, antarmuka yang mudah dipahami, dan solusi yang relevan bagi pengguna.',
   aboutParagraphs: [`
-    Saya adalah Lulusan Baru S1 Jurusan Teknik Informatika Dari Universitas Indraprasta PGRI dengan IPK 3,47. dengan minat pada bidang Software Development, khususnya Mobile Application Development dan Web Development.
-    Memiliki pengalaman mengembangkan aplikasi desktop menggunakan Java, NetBeans, dan MySQL melalui proyek akademik, termasuk aplikasi manajemen aset sekolah dan sistem pendukung keputusan menggunakan metode Simple Additive Weighting (SAW). Memiliki pemahaman dasar mengenai Flutter, Dart, REST API, serta teknologi pengembangan web. Terbiasa menggunakan Git dan GitHub untuk pengelolaan kode serta memanfaatkan teknologi AI sebagai alat bantu dalam proses pengembangan perangkat lunak. Memiliki semangat belajar tinggi, adaptif terhadap teknologi baru, bertanggung jawab, dan mampu bekerja secara mandiri maupun dalam tim.
-    Saat ini terbuka terhadap peluang kerja maupun magang di bidang Software Development, Mobile Application Development, dan Web Development untuk mengembangkan kemampuan serta memperoleh pengalaman profesional.
+    Lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,47, memiliki minat pada bidang Software Development, khususnya Mobile Application Development dan Web Development. Memiliki pengalaman mengembangkan aplikasi berbasis Desktop menggunakan Java, NetBeans, dan MySQL melalui proyek akademik dan Kuliah Kerja Praktik, 
+    termasuk sistem inventarisasi peminjaman barang sekolah serta Sistem Pendukung Keputusan menggunakan metode Simple Additive Weighting (SAW). Memahami dasar pengembangan aplikasi menggunakan Flutter dan Dart, serta teknologi pengembangan web. Terbiasa menggunakan Git dan GitHub untuk pengelolaan kode serta memanfaatkan teknologi AI sebagai alat bantu pengembangan perangkat lunak. 
+    Memiliki kemampuan analisis, pemecahan masalah, adaptif terhadap teknologi baru, dan mampu bekerja secara mandiri maupun dalam tim.
     `   
   ],
   careerInterests: [
@@ -692,3 +692,237 @@ export const PROJECTS_LIST: ProjectItem[] = [
   demoStatus: 'Aplikasi desktop Sudah Selesai dan dapat dijalankan secara lokal di komputer pengguna'
 },
 ];
+
+export interface CvSkillGroup {
+  label: string;
+  value: string;
+}
+
+export interface CvLanguageItem {
+  name: string;
+  level: string;
+  proficiencyPercent: number;
+}
+
+export interface RelevantCourseworkItem {
+  title: string;
+  grade: string;
+}
+
+export interface CvProjectEntry {
+  id: string;
+  title: string;
+  period: string;
+  bullets: string[];
+  technologies: string[];
+  status: string;
+}
+
+export interface CvCertificationEntry {
+  id: string;
+  title: string;
+  meta: string;
+  description: string;
+}
+
+export interface CvDocumentData {
+  fullName: string;
+  roleTitle: string;
+  phone: string;
+  github: string;
+  email: string;
+  websiteUrl: string;
+  summary: string;
+  education: {
+    institution: string;
+    program: string;
+    period: string;
+    gpa: string;
+    highlights: string[];
+  };
+  relevantCoursework: string[];
+  technicalSkills: CvSkillGroup[];
+  workExperience: {
+    title: string;
+    period: string;
+    bullets: string[];
+  };
+  academicProject: {
+    title: string;
+    period: string;
+    description: string;
+  };
+  softSkills: string[];
+  certifications: CvCertificationEntry[];
+  projects: CvProjectEntry[];
+  languages: CvLanguageItem[];
+}
+
+export const RELEVANT_COURSEWORK_LIST: RelevantCourseworkItem[] = [
+  { title: 'Object-Oriented Programming', grade: 'A' },
+  { title: 'Database Systems', grade: 'A-' },
+  { title: 'Software Engineering', grade: 'A' },
+  { title: 'Data Structures', grade: 'A-' },
+  { title: 'Basic Web Programming', grade: 'A' },
+  { title: 'Advanced Web Programming', grade: 'A' }
+];
+
+export const SOFT_SKILLS_LIST: string[] = [
+  'Mampu beradaptasi dengan teknologi dan lingkungan baru.',
+  'Mampu menganalisis dan mencari solusi permasalahan.',
+  'Memiliki kemampuan komunikasi dan interpersonal yang sangat baik.',
+  'Memiliki kemauan tinggi untuk mempelajari teknologi baru.',
+  'Kemampuan untuk bekerja secara efektif baik secara mandiri maupun sebagai bagian dari tim.',
+  'Bertanggung jawab terhadap tugas yang diberikan.',
+  'Memiliki pengalaman menjadi ketua pelaksana kegiatan lingkungan.'
+];
+
+export const LANGUAGE_LIST: CvLanguageItem[] = [
+  {
+    name: 'Bahasa Indonesia',
+    level: 'Tingkat Profesional',
+    proficiencyPercent: 100
+  },
+  {
+    name: 'Bahasa Inggris',
+    level: 'Tingkat Dasar',
+    proficiencyPercent: 45
+  }
+];
+
+export const CV_DATA: CvDocumentData = {
+  fullName: 'ANDIKA TRI KURNIAWAN, S.KOM',
+  roleTitle: 'MOBILE APPLICATION DEVELOPMENT',
+  phone: '+62 895-3928-65740',
+  github: 'https://github.com/andikatrikurniawan',
+  email: 'andikatrikurniawan199@gmail.com',
+  websiteUrl: 'https://portofolio-andikatrikurniawan.andikadev.workers.dev',
+  summary:
+    'Saya adalah Lulusan S1 Teknik Informatika Universitas Indraprasta PGRI dengan IPK 3,47, memiliki minat dan fokus pada bidang Software Development, khususnya Mobile Application Development. Memiliki pengalaman dalam pengembangan aplikasi berbasis mobile menggunakan Flutter dan Dart, serta pemanfaatan database SQLite dan Firebase. Memahami konsep pemrograman berorientasi objek, perancangan basis data, dan pengembangan perangkat lunak melalui pengalaman proyek akademik maupun Kuliah Kerja Praktik. Memiliki kemampuan analisis, pemecahan masalah, serta mampu bekerja secara mandiri maupun dalam tim. ',
+  education: {
+    institution: 'Universitas Indraprasta PGRI',
+    program: 'Teknik Informatika',
+    period: '2022–2026',
+    gpa: '3.47',
+    highlights: [
+      'Mempelajari dasar rekayasa perangkat lunak, struktur data, pemrograman berorientasi objek (Java), serta perancangan basis data relasional (MySQL).',
+      'Menyusun dokumentasi kebutuhan produk (PRD) dan perancangan antarmuka sebelum implementasi kode.'
+    ]
+  },
+  relevantCoursework: RELEVANT_COURSEWORK_LIST.map((item) => `${item.title} (${item.grade})`),
+  technicalSkills: [
+    { label: 'Bahasa Pemrograman', value: 'Dart, Java, TypeScript, JavaScript' },
+    { label: 'Frameworks', value: 'Flutter, React' },
+    { label: 'Database', value: 'MySQL' },
+    { label: 'Web Technologies', value: 'HTML, CSS, Tailwind CSS' },
+    { label: 'Development Tools', value: 'VS Code, Android Studio, NetBeans, Git & GitHub' },
+    { label: 'AI Assisted Development', value: 'ChatGPT, Antigravity, Claude' }
+  ],
+  workExperience: {
+    title: 'Kuliah Kerja Praktik (Magang) · Desktop Application Developer',
+    period: 'Okt–Desember 2025',
+    bullets: [
+      'Melaksanakan kegiatan Kuliah Kerja Praktik secara berkelompok di SDN 14 Ciracas untuk mendukung pengelolaan inventaris dan peminjaman barang sekolah.',
+      'Melakukan analisis kebutuhan sistem berdasarkan permasalahan pengelolaan inventaris dan peminjaman barang di lingkungan sekolah.',
+      'Merancang dan mengembangkan aplikasi Sistem Inventarisasi Peminjaman Barang Sekolah Berbasis Desktop secara mandiri.',
+      'Mengimplementasikan penyimpanan dan pengolahan data menggunakan MySQL.'
+    ]
+  },
+  academicProject: {
+    title: 'Sistem Pendukung Keputusan Pemilihan Jenis Layanan Laundry Sepatu',
+    period: 'Maret–Juni 2026',
+    description:
+      'Merancang dan mengembangkan Sistem Pendukung Keputusan (SPK) berbasis desktop untuk merekomendasikan layanan pencucian sepatu yang sesuai dengan menggunakan metode Simple Additive Weighting (SAW). Menerapkan evaluasi multi-kriteria untuk menentukan peringkat alternatif layanan berdasarkan faktor-faktor seperti bahan sepatu, tingkat kekotoran, kondisi kerusakan, waktu pengerjaan, dan biaya layanan. Sistem ini membantu administrator dalam memberikan rekomendasi layanan yang lebih objektif dan terstruktur.'
+  },
+  softSkills: SOFT_SKILLS_LIST,
+  certifications: [
+    {
+      id: 'cv-cert-gnik',
+      title: 'Essential Skills: Emotional Intelligence',
+      meta: 'GNIK × Kementerian Ketenagakerjaan RI (Maganghub) · 2026',
+      description:
+        'Sertifikat keberhasilan mengikuti Pembekalan 12+ Essential Skills Program Magang Nasional oleh Gerakan Nasional Indonesia Kompeten (GNIK) & Kemnaker RI.'
+    },
+    {
+      id: 'cv-cert-dart-fundamentals',
+      title: 'Dart Programming Fundamentals',
+      meta: 'MySkill · Apps Development with Flutter · 2026',
+      description:
+        'Dasar pemrograman bahasa Dart mencakup tipe data, null safety, alur kontrol, dan fungsi sebagai fondasi Flutter.'
+    },
+    {
+      id: 'cv-cert-dart-oop',
+      title: 'Objects and Classes in Dart',
+      meta: 'MySkill · Apps Development with Flutter · 2026',
+      description:
+        'Penerapan pemrograman berorientasi objek pada bahasa Dart meliputi class, constructor, method, dan pewarisan.'
+    },
+    {
+      id: 'cv-cert-react-native',
+      title: 'React Native with TypeScript',
+      meta: 'MySkill · Apps Development with React Native · 2026',
+      description:
+        'Penyelesaian e-learning MySkill topik Apps Development with React Native mencakup fondasi pengembangan antarmuka dan komponen aplikasi mobile.'
+    },
+    {
+      id: 'cv-cert-flutter-sqlite',
+      title: 'Applications with Databases (SQLite)',
+      meta: 'MySkill · Apps Development with Flutter · 2026',
+      description:
+        'Implementasi penyimpanan basis data lokal SQLite pada aplikasi Flutter untuk pengelolaan data offline dan operasi CRUD.'
+    },
+    {
+      id: 'cv-cert-git-repo',
+      title: 'Git & GitHub Repository',
+      meta: 'MySkill · Git and GitHub · 2026',
+      description:
+        'Pelatihan pengelolaan repositori Git & GitHub meliputi pembuatan repository, sinkronisasi remote, serta alur kolaborasi kode.'
+    },
+    {
+      id: 'cv-cert-unindra',
+      title: 'From Campus to Championship',
+      meta: 'Prodi Teknik Informatika UNINDRA & SAKAINTEK · 2026',
+      description:
+        'Sertifikat partisipasi pada kegiatan "From Campus to Championship: Peluang Berprestasi di Tingkat Nasional" oleh Program Studi Teknik Informatika UNINDRA.'
+    }
+  ],
+  projects: [
+    {
+      id: 'cv-proj-todo',
+      title: 'APLIKASI TO DO LIST',
+      period: 'Juni–November 2026',
+      bullets: [
+        'Mengembangkan aplikasi manajemen tugas harian berbasis mobile menggunakan Flutter dan Dart untuk membantu pengguna mengatur aktivitas sehari-hari.',
+        'Mengimplementasikan fitur tambah, edit, hapus, dan pemantauan progres tugas.',
+        'Menggunakan penyimpanan lokal untuk menyimpan data langsung pada perangkat sehingga aplikasi dapat digunakan tanpa koneksi internet.'
+      ],
+      technologies: ['Mobile', 'Flutter', 'Dart', 'SQLite', 'Figma'],
+      status: 'Selesai'
+    },
+    {
+      id: 'cv-proj-warung',
+      title: 'WARUNG DAYAT MOBILE APP',
+      period: 'Oktober–Sekarang 2026',
+      bullets: [
+        'Mengembangkan prototipe aplikasi pemesanan produk warung berbasis mobile menggunakan Flutter dan Dart untuk memudahkan pelanggan melihat katalog produk, memilih barang, dan melakukan pemesanan.',
+        'Merancang antarmuka pengguna menggunakan Figma serta mengimplementasikan fitur katalog menu, keranjang belanja dengan perhitungan subtotal otomatis, simulasi konfirmasi pesanan melalui kode QR, dan navigasi antarhalaman.',
+        'Menggunakan Firebase sebagai teknologi pendukung pengembangan aplikasi.'
+      ],
+      technologies: ['Mobile', 'Flutter', 'Dart', 'Firebase', 'Figma'],
+      status: 'Berjalan'
+    },
+    {
+      id: 'cv-proj-calc',
+      title: 'APLIKASI CALCULATOR PRO',
+      period: 'Agustus–September 2025',
+      bullets: [
+        'Mengembangkan aplikasi kalkulator berbasis mobile menggunakan Flutter dan Dart dengan antarmuka yang sederhana, modern, dan responsif.',
+        'Mengimplementasikan fungsi perhitungan aritmatika dasar, meliputi penjumlahan, pengurangan, perkalian, dan pembagian.',
+        'Mengelola input angka dan operator matematika serta state aplikasi untuk memproses dan menampilkan hasil perhitungan secara interaktif.'
+      ],
+      technologies: ['Mobile', 'Flutter', 'Dart'],
+      status: 'Selesai'
+    }
+  ],
+  languages: LANGUAGE_LIST
+};

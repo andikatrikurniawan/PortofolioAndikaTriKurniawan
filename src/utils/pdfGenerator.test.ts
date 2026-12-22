@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CERTIFICATE_LIST, SKILLS_LIST } from '../data/portfolioData';
+import { CERTIFICATE_LIST, CV_DATA, SKILLS_LIST } from '../data/portfolioData';
 import {
   buildCvLines,
   generateCertificatePdfBytes,
@@ -11,7 +11,7 @@ import {
   wrapTextByWidth
 } from './pdfGenerator';
 
-test('SKILLS_LIST and buildCvLines omit Backend category cleanly', () => {
+test('SKILLS_LIST and buildCvLines reflect updated CV content and omit Backend category', () => {
   assert.equal(
     SKILLS_LIST.some((s) => (s.category as string) === 'Backend'),
     false
@@ -19,15 +19,21 @@ test('SKILLS_LIST and buildCvLines omit Backend category cleanly', () => {
 
   const lines = buildCvLines();
   const joined = lines.map((l) => l.text).join('\n');
-  assert.ok(joined.includes('ANDIKA TRI KURNIAWAN'));
-  assert.ok(joined.includes('Lulusan baru'));
-  assert.ok(joined.includes('Fresh Graduate'));
+  assert.ok(joined.includes(CV_DATA.fullName));
+  assert.ok(joined.includes(CV_DATA.roleTitle));
   assert.ok(joined.includes('Universitas Indraprasta PGRI'));
-  assert.ok(joined.includes('Flutter To-Do List'));
-  assert.ok(joined.includes('Laundry Sepatu Management System'));
-  assert.ok(joined.includes('Warung Dayat Mobile App'));
-  assert.ok(joined.includes('Chat Application'));
-  assert.ok(joined.includes('XAUDYFX Website'));
+  assert.ok(joined.includes('RELEVANT COURSEWORK'));
+  assert.ok(joined.includes('TECHNICAL SKILLS'));
+  assert.ok(joined.includes('WORK EXPERIENCES'));
+  assert.ok(joined.includes('ACADEMIC PROJECTS'));
+  assert.ok(joined.includes('SOFT SKILLS'));
+  assert.ok(joined.includes('CERTIFICATIONS & TRAINING'));
+  assert.ok(joined.includes('APLIKASI TO DO LIST'));
+  assert.ok(joined.includes('WARUNG DAYAT MOBILE APP'));
+  assert.ok(joined.includes('APLIKASI CALCULATOR PRO'));
+  assert.ok(joined.includes('LANGUAGE'));
+  assert.ok(joined.includes('Bahasa Indonesia'));
+  assert.ok(joined.includes('Bahasa Inggris'));
   assert.equal(joined.includes('Backend:'), false);
 });
 
@@ -38,7 +44,7 @@ test('wrapTextByWidth keeps wrapped lines within max width budget', () => {
   assert.ok(lines.length >= 2);
 });
 
-test('generatePortfolioPdfBytes produces a valid PDF 1.4 without Backend and embeds JPEG pas foto cleanly', () => {
+test('generatePortfolioPdfBytes produces a valid 2-page PDF 1.4 matching CV sections and embeds JPEG pas foto', () => {
   const photoPath = path.resolve(process.cwd(), 'public/assets/aistudio/PasPhotoDika_bd98baae.jpeg');
   const photoBytes = fs.readFileSync(photoPath);
   const info = parseJpegInfo(photoBytes);
@@ -50,13 +56,21 @@ test('generatePortfolioPdfBytes produces a valid PDF 1.4 without Backend and emb
   const decoded = new TextDecoder('latin1').decode(bytes);
   assert.ok(decoded.startsWith('%PDF-1.4\n'));
   assert.ok(decoded.includes('/Type /Catalog'));
+  assert.ok(decoded.includes('/Count 2'));
   assert.ok(decoded.includes('/Subtype /Image'));
   assert.ok(decoded.includes('/Filter /DCTDecode'));
-  assert.ok(decoded.includes('Andika Tri Kurniawan'));
-  assert.ok(decoded.includes('Lulusan baru'));
-  assert.ok(decoded.includes('Fresh Graduate'));
-  assert.ok(decoded.includes('RINGKASAN PROFIL'));
-  assert.ok(decoded.includes('PENGALAMAN & AKTIVITAS'));
+  assert.ok(decoded.includes(CV_DATA.fullName));
+  assert.ok(decoded.includes(CV_DATA.roleTitle));
+  assert.ok(decoded.includes('CONTACT'));
+  assert.ok(decoded.includes('EDUCATION'));
+  assert.ok(decoded.includes('RELEVANT COURSEWORK'));
+  assert.ok(decoded.includes('TECHNICAL SKILLS'));
+  assert.ok(decoded.includes('WORK EXPERIENCES'));
+  assert.ok(decoded.includes('ACADEMIC PROJECTS'));
+  assert.ok(decoded.includes('SOFT SKILLS'));
+  assert.ok(decoded.includes('CERTIFICATIONS & TRAINING'));
+  assert.ok(decoded.includes('PROJECTS'));
+  assert.ok(decoded.includes('LANGUAGE'));
   assert.equal(decoded.includes('Backend:'), false);
   assert.ok(decoded.trimEnd().endsWith('%%EOF'));
 

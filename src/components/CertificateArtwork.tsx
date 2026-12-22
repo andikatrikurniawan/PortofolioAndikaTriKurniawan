@@ -43,7 +43,7 @@ export function CertificateArtwork({
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-mono text-[9px] font-semibold tracking-wider text-sky-700 uppercase dark:text-sky-400">
-                Sertifikat Pelatihan
+                CERTIFICATIONS & TRAINING
               </p>
               <p className="mt-0.5 truncate font-mono text-[9px] text-slate-500 dark:text-slate-400">
                 {certificate.credentialCode}

@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { Languages, Sparkles } from 'lucide-react';
 import {
+  LANGUAGE_LIST,
   SKILL_CATEGORIES,
   SKILLS_LIST,
+  SOFT_SKILLS_LIST,
   type SkillCategory
 } from '../data/portfolioData';
 import { filterSkills } from '../utils/portfolioLogic';
@@ -23,7 +26,7 @@ export function SkillsSection() {
         <Reveal className="flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
-              Kemampuan Teknis
+              TECNICAL SKILLS & PROFICIENCY
             </p>
             <h2
               id="skills-heading"
@@ -95,6 +98,99 @@ export function SkillsSection() {
             </article>
           ))}
         </div>
+        </Reveal>
+
+        {/* Soft Skills & Language */}
+        <Reveal delay={0.1}>
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Soft Skills */}
+            <article
+              data-testid="soft-skills-card"
+              className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-7"
+            >
+              <div className="flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-800">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
+                    Soft Skills
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Kompetensi interpersonal, adaptasi, dan kerja sama tim.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {SOFT_SKILLS_LIST.map((softSkill) => (
+                  <li
+                    key={softSkill}
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-[#0B1120]/70 dark:text-slate-200"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"
+                    />
+                    <span>{softSkill}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            {/* Language */}
+            <article
+              data-testid="languages-card"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#111827] sm:p-6 lg:col-span-5"
+            >
+              <div>
+                <div className="flex items-center gap-2.5 border-b border-slate-200 pb-4 dark:border-slate-800">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                    <Languages className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
+                      Language
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Kemampuan komunikasi lisan dan tulisan.
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="mt-5 space-y-4">
+                  {LANGUAGE_LIST.map((lang) => (
+                    <li
+                      key={lang.name}
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#0B1120]/70"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                          {lang.name}
+                        </span>
+                        <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-400">
+                          {lang.level}
+                        </span>
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+                      >
+                        <div
+                          className="h-full rounded-full bg-sky-500 dark:bg-sky-400"
+                          style={{ width: `${lang.proficiencyPercent}%` }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mt-5 border-t border-slate-200 pt-3.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                Digunakan untuk dokumentasi teknis, komunikasi tim, dan pengembangan aplikasi.
+              </p>
+            </article>
+          </div>
         </Reveal>
 
         {/* GitHub Repository Language Distribution Mini-Chart */}

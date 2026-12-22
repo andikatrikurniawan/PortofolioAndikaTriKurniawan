@@ -45,7 +45,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
-            Inventaris Karya & Studi Kasus
+            INVENTORY OF WORKS & CASE STUDIES
           </p>
           <h2
             id="projects-heading"

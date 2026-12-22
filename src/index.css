@@ -74,8 +74,10 @@
     border: none !important;
     background: white !important;
     color: #0f172a !important;
-    padding: 16px !important;
+    padding: 8px !important;
     margin: 0 !important;
     box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
